@@ -32,6 +32,8 @@
 
   // Choose a sentence
   const tabs = [...document.querySelectorAll('.say-list [role=tab]')];
+  const row = matchMedia('(max-width: 900px)'); // the list is a swipeable row at these widths
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const pick = (tab, focus) => {
     if (focus) tab.focus();
     if (tab.getAttribute('aria-selected') === 'true') return;
@@ -44,11 +46,15 @@
       t.setAttribute('aria-selected', on);
       t.tabIndex = on ? 0 : -1;
     }
+    if (row.matches) tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   };
+  const orient = () => tabs[0]?.parentElement.setAttribute('aria-orientation', row.matches ? 'horizontal' : 'vertical');
+  row.addEventListener('change', orient);
+  orient();
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => pick(t));
     t.addEventListener('keydown', (e) => {
-      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      const to = { ArrowDown: i + 1, ArrowLeft: i + 1, ArrowUp: i - 1, ArrowRight: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
       pick(tabs[(to + tabs.length) % tabs.length], true);

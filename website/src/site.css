@@ -45,6 +45,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: var(--gut); }
 .lead { font-size: clamp(1.125rem, 1.6vw, 1.3rem); max-width: 34em; }
 .note { font-size: 1rem; }
+.hero .note a { display: inline-block; }
 .skip { position: absolute; inset-inline-start: 1rem; top: -5rem; z-index: 60; background: var(--ink); color: #fff; padding: .6rem 1.1rem; border-radius: 0 0 var(--r) var(--r); }
 .skip:focus { top: 0; }
 
@@ -106,7 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .say-stage .on { visibility: visible; z-index: 1; }
 
 /* Gift tag */
-.tag { position: absolute; bottom: .8rem; inset-inline-start: .8rem; padding: .32rem .8rem .18rem; border-radius: 6px; background: var(--cream); color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.tag { position: absolute; bottom: .8rem; inset-inline-start: .8rem; padding: .32rem .8rem .18rem; border-radius: 6px; background: var(--cream); color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 
 /* ── Gifts ── */
 .gifts { padding-block: var(--band); }
@@ -117,14 +118,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mosaic li { position: relative; border-radius: var(--r); overflow: hidden; background: var(--mist); }
 .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
 .mosaic li:hover img { scale: 1.035; }
-.m-spiral { grid-area: a; } .m-enamel-hands { grid-area: b; } .m-keychain { grid-area: c; } .m-coaster { grid-area: d; } .m-steel-bottle { grid-area: e; }
+.m-spiral { grid-area: a; } .m-mugs { grid-area: b; } .m-keychain { grid-area: c; } .m-coaster { grid-area: d; } .m-steel-bottle { grid-area: e; }
 .m-kids-bottles { grid-area: f; } .m-kids-case { grid-area: g; } .m-bookmark { grid-area: h; } .m-pouch { grid-area: i; }
 .m-spiral img { object-position: 50% 45%; }
 .after { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
 
 /* ── Personal designs ── */
 .custom { background: #f4e9d8; padding-block: var(--band); }
-.custom-in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.custom-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
 .steps { counter-reset: s; margin-block: 2rem 2.25rem; display: grid; gap: 1.5rem; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 2.6rem 1fr; }
 .steps li::before { content: counter(s); grid-row: span 2; font-weight: 800; font-size: 1.9rem; line-height: 1.15; color: var(--coral); }
@@ -161,6 +162,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ── Download page ── */
 .get-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem); }
+.get h1 { font-size: clamp(2.75rem, 5.2vw, 4.2rem); }
 .get .lead { margin-top: 1.2rem; }
 .facts { margin-top: 2rem; display: grid; gap: .5rem; max-width: 36em; }
 .facts div { display: grid; grid-template-columns: 5rem 1fr; }
@@ -203,19 +205,20 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 .js .lang { display: flex; }
 .lang button { min-height: 2.75rem; padding: .4rem 1.2rem .2rem; border: 0; border-radius: 10px; background: var(--mist); font-weight: 700; }
 .lang [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.legal-get { margin-top: 4rem; padding-top: 1.75rem; border-top: 1px solid var(--line); font-weight: 700; }
+.legal-get .badges { margin-top: 1rem; }
 
 .lost .wrap { min-height: 58vh; display: grid; align-content: center; gap: 1.2rem; padding-block: 4rem; }
-.row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-top: .6rem; }
 
 /* ── Footer ── */
 .foot { background: var(--night); color: #dbe7e4; padding-block: 3.5rem 2rem; }
 .foot-in { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
 .foot-brand img { width: 7rem; margin-bottom: 1rem; }
-.foot-brand p { max-width: 17em; }
+.foot-brand p { max-width: 22em; }
 .foot h2 { font-size: 1.05rem; color: #fff; margin-bottom: .4rem; }
 .foot nav a { display: block; padding-block: .4rem .25rem; text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
-.foot-end { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.75rem; font-size: 1rem; color: #a9c1bd; }
+.foot-end { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 2.75rem; font-size: 1rem; color: #a9c1bd; }
 .foot-end a { display: inline-block; padding: .35rem .2rem; color: #dbe7e4; font-weight: 700; }
 
 /* ── Download bar on phones ── */
@@ -244,11 +247,16 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
   .hero-in { padding-top: 1.25rem; gap: 1.75rem; }
   .hero-mark { display: none; }
   .hero-table { max-width: 32rem; width: 100%; margin-inline: auto; }
-  .say-stage { order: -1; aspect-ratio: 1; }
-  .say-in { gap: 1.75rem; }
-  .say-text { display: contents; }
-  .say-text h2 { order: -3; }
-  .say-text > p { order: -2; margin-block: -.9rem 0; }
+  /* Sentences become one swipeable row right above the photo, so the change is always in view. */
+  .say-in { gap: 1.25rem; }
+  .say-text > p { margin-bottom: 1.25rem; }
+  .say-stage { aspect-ratio: 1; }
+  .say-list { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); }
+  .say-list::-webkit-scrollbar { display: none; }
+  .say-list button, .say-list button:last-child { flex: none; min-height: 2.9rem; padding: .55rem 1.1rem .35rem; border: 1px solid rgb(255 255 255 / .28); border-radius: 999px; color: #dbe7e4; }
+  .say-list span { font-size: 1.125rem; white-space: nowrap; }
+  .say-list button[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .say-list [aria-selected="true"]::before { display: none; }
   .finale-in { gap: 2.5rem; }
   .finale-mark { width: min(62vw, 17rem); justify-self: start; }
   .get-phones { max-width: 28rem; }
@@ -258,12 +266,18 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 
 @media (max-width: 760px) {
   .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 46vw; grid-template-areas: "a a" "a a" "b c" "d g" "e g" "h h" "h h" "f i"; }
-  .tag { bottom: .5rem; inset-inline-start: .5rem; padding-inline: .55rem; font-size: .875rem; white-space: nowrap; }
+  .tag { bottom: .5rem; inset-inline-start: .5rem; padding-inline: .55rem; font-size: .875rem; }
   .screens { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); padding-bottom: 1.5rem; scroll-padding-inline: var(--gut); scrollbar-width: none; }
   .screens::-webkit-scrollbar { display: none; }
   .screens li { flex: 0 0 min(68vw, 17.5rem); scroll-snap-align: start; }
   .ways { grid-template-columns: 1fr; gap: .7rem; }
   .ways a { padding-block: 1.1rem .85rem; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .getbar { display: none; }
+  .top { position: static; }
+  .say-stage { width: min(100%, calc(100svh - 6rem)); margin-inline: 0 auto; }
 }
 
 @media (max-width: 420px) {
@@ -275,6 +289,17 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
   .prints figure { padding: .45rem .45rem 0; }
   .prints figcaption { font-size: .95rem; line-height: 1.45; }
   .foot-in { gap: 2rem 1rem; }
+}
+
+@media (max-width: 389px) {
+  .getbar img { display: none; }
+  .getbar p { white-space: nowrap; padding-inline-start: .5rem; }
+  .getbar .btn { padding-inline: .9rem; font-size: 1rem; }
+}
+@media (max-width: 359px) {
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu-btn { width: 2.75rem; justify-content: center; padding: 0; }
+  .mosaic .tag { font-size: .8125rem; }
 }
 
 /* ── Motion: the name is written once, and each sentence is drawn in from the right ── */
