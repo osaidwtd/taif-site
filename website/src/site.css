@@ -278,7 +278,8 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 
 @media (orientation: landscape) and (max-height: 500px) {
   .getbar { display: none; }
-  .top { position: static; }
+  .top { position: relative; } /* scrolls away, and still holds the menu */
+  html { scroll-padding-top: 0; }
   .say-stage { width: min(100%, calc(100svh - 6rem)); margin-inline: 0 auto; }
 }
 

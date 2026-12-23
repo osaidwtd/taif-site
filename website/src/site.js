@@ -85,6 +85,16 @@
   addEventListener('hashchange', reveal);
   reveal();
 
+  // Safari can jump to a section before the page has its final height. Hold the place until it settles or the visitor moves.
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && 'ResizeObserver' in window && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    const hold = new ResizeObserver(() => target.scrollIntoView({ behavior: 'instant' }));
+    const release = () => hold.disconnect();
+    hold.observe(document.body);
+    for (const e of ['pointerdown', 'touchstart', 'wheel', 'keydown']) addEventListener(e, release, { once: true, passive: true });
+    addEventListener('load', () => setTimeout(release, 2000));
+  }
+
   // Download bar on phones: shown only while no store badge is on screen.
   const bar = document.querySelector('.getbar');
   if (os && 'IntersectionObserver' in window) {
