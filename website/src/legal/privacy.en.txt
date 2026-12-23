@@ -1,0 +1,93 @@
+1. INTRODUCTION
+
+• Your privacy is important to us. This Privacy Policy explains how we collect, use, store, and share personal information provided by users or collected automatically when using the Taif application.
+
+• By using our app, you consent to the collection and use of your information as described in this Privacy Policy.
+
+2. TYPES OF INFORMATION COLLECTED
+
+• Information Provided by You: When registering, making a purchase, or contacting us - name, phone number, email address, and delivery address.
+
+• Technical Information Collected Automatically: IP address, device type, operating system, browser type, and app usage times.
+
+• Cookies and Statistical Data: For security, proper operation, and improving user experience.
+
+• Order Information: Details about orders you place, including products, quantities, delivery preferences, and order history.
+
+• FCM Token: For sending push notifications related to order status and promotional offers.
+
+3. USE OF INFORMATION
+
+The collected information is used for:
+• Operating the app and providing services
+• Managing orders and processing deliveries
+• Providing customer support and service
+• Improving user experience
+• Information security and fraud prevention
+• Sending updates and promotions (subject to user consent)
+• Statistical analysis and business process improvement
+• Compliance with legal obligations
+
+4. SHARING INFORMATION WITH THIRD PARTIES
+
+• We protect user privacy and do NOT sell personal information to third parties.
+
+• Information may be transferred only for operating the app and providing services, such as:
+  - Delivery companies (only information necessary for delivery)
+  - Hosting and storage services (Firebase/Google Cloud)
+  - In accordance with legal obligations
+
+• Any third party processing information operates under confidentiality and data security commitments.
+
+5. DATA SECURITY
+
+• We implement advanced security measures to protect personal information, including encryption, HTTPS protocol, and access control limited to authorized personnel only.
+
+• However, we cannot guarantee absolute protection. The user waives any claim in case of unauthorized access resulting from third-party actions beyond our control.
+
+6. DATA RETENTION AND DELETION
+
+• We retain personal information only as long as necessary to provide services or as required by law.
+
+• You may request deletion of your information at any time by contacting us through the app.
+
+• You can delete your account entirely from within the app: Profile → Settings → Delete Account.
+
+• After identity verification, information will be deleted from our systems within a reasonable time, except for information that must be retained by legal requirement.
+
+7. USE OF COOKIES
+
+• The app uses cookies for proper operation, maintaining user experience, security, and managing the shopping cart.
+
+• Statistical cookies may be used to measure traffic and improve performance.
+
+• You can delete or block cookies through your device settings, but this may affect app functionality.
+
+8. USER RIGHTS
+
+In accordance with privacy protection laws, every person has the right to:
+
+• Access: View the information stored about them.
+• Correction: Request correction of their information.
+• Deletion: Request deletion of their information or delete their account entirely.
+• Opt-out: Manage notification preferences in app settings.
+
+Requests can be submitted through the app or via email: obayda.inc@gmail.com
+
+9. ELIGIBILITY AND CHILDREN'S PRIVACY
+
+• Our services are intended for users 18 years of age and older. By using the app, you confirm that you are at least 18 years old.
+
+• Our services are not directed to children under 13. We do not knowingly collect personal information from children under 13.
+
+10. CHANGES TO THIS POLICY
+
+• The company may update this policy from time to time.
+• The latest update will appear at the top of the page, and continued use of the app constitutes consent to the updated policy.
+• Material changes will be communicated through the app or other appropriate means.
+
+11. CONTACT US
+
+• Email: obayda.inc@gmail.com
+• Phone: +972526665631
+• Instagram: @taif.made

@@ -1,0 +1,86 @@
+// Progressive extras only: every link and every word works without this file.
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  // Which store does this device use? (iPadOS reports itself as a Mac with a touch screen.)
+  const ua = navigator.userAgent;
+  const os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  const badge = os && document.querySelector(`.badge-${os}`);
+  const store = badge ? badge.href : os === 'ios' ? 'https://apps.apple.com/il/app/id6759470182' : 'https://play.google.com/store/apps/details?id=com.taif.app';
+  if (os) {
+    root.dataset.os = os;
+    for (const a of document.querySelectorAll('[data-store-link]')) {
+      a.href = store;
+      if ('storeLabel' in a.dataset) a.textContent = os === 'ios' ? 'افتح App Store' : 'افتح Google Play';
+    }
+  }
+
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('stuck', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Menu
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  const menu = (open) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.firstElementChild.textContent = open ? 'إغلاق' : 'القائمة'; };
+  btn.addEventListener('click', () => menu(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) menu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); btn.focus(); } });
+
+  // Choose a sentence
+  const tabs = [...document.querySelectorAll('.say-list [role=tab]')];
+  const pick = (tab, focus) => {
+    if (focus) tab.focus();
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    for (const t of tabs) {
+      const on = t === tab;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.classList.toggle('was', !on && panel.classList.contains('on'));
+      panel.classList.toggle('on', on);
+      panel.classList.toggle('draw', on);
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+    }
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pick(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+
+  // Legal pages: one language at a time. #en opens the English text directly.
+  const docs = [...document.querySelectorAll('[data-doc]')];
+  if (docs.length) {
+    const lang = (l) => {
+      docs.forEach((d) => { d.hidden = d.dataset.doc !== l; });
+      document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    };
+    document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang(b.dataset.lang); history.replaceState(null, '', b.dataset.lang === 'en' ? '#en' : location.pathname); }));
+    lang(location.hash === '#en' ? 'en' : 'ar');
+  }
+
+  // A link such as contact.html#ios opens its answer.
+  const reveal = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', reveal);
+  reveal();
+
+  // Download bar on phones: shown only while no store badge is on screen.
+  const bar = document.querySelector('.getbar');
+  if (os && 'IntersectionObserver' in window) {
+    bar.hidden = false;
+    bar.classList.add('away');
+    const seen = new Set();
+    const io = new IntersectionObserver((list) => {
+      for (const e of list) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      bar.classList.toggle('away', seen.size > 0);
+    });
+    document.querySelectorAll('.badges, .foot, .lost').forEach((el) => io.observe(el));
+  }
+})();

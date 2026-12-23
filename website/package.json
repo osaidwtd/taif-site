@@ -1,0 +1,12 @@
+{
+  "name": "taif-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/*.test.mjs",
+    "serve": "firebase emulators:start --only hosting --project taif-app-f0cbb",
+    "deploy": "sh tools/deploy.sh"
+  },
+  "devDependencies": { "qrcode": "1.5.4" }
+}
