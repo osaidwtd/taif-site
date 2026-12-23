@@ -1,5 +1,5 @@
 // Builds dist/ from src/ and static/. No framework: plain pages, one stylesheet, one script.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,8 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 cpSync(join(root, 'static'), dist, { recursive: true, filter: (p) => !p.endsWith('.DS_Store') });
+// The shop's admin panel, see tools/take-admin.mjs
+if (existsSync(join(root, 'admin-panel'))) cpSync(join(root, 'admin-panel'), join(dist, 'admin'), { recursive: true });
 
 const version = {};
 for (const file of ['site.css', 'site.js']) {

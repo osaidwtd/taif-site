@@ -34,7 +34,10 @@ Owner, 2026-12-23: the first version was too bold; soft like the app, more brand
 
 - **Never deploy without `:taif-made`.** The default Hosting site of this project is the shop's admin panel.
 - `/`, `/privacy.html`, `/terms.html` and `/contact.html` are built into the released app. They must keep answering 200.
-- `/admin` forwards the staff to the shop's admin panel. The panel stays on its own address: sign-in by phone works only on addresses that Firebase knows. The forward is a temporary one (302), so browsers do not remember it and it can point elsewhere later. No page links to it.
+- `/admin` is for the staff. No page links to it, and search engines are told to leave it out.
+  - Without `admin-panel/` it forwards to the panel's own address, `taif-app-f0cbb.web.app` (302, so browsers do not remember it).
+  - With it the panel itself stands there. `tools/take-admin.mjs` puts it in: the files into `admin-panel/`, their protection into `firebase.json`. Never edit either by hand. The way to a new version is `apps/taif-admin-web/scripts/deploy_prod.sh` in the app's repository, and only with the owner's word.
+  - The panel shares this address with the public pages, so these stay what they are: no script from elsewhere, nothing typed in, the strict policy in `firebase.json`.
 - The old pages in the repository root still serve `osaidwtd.github.io/taif-site`, which the stores and app 1.0.4 link to. Leave them until those links have moved.
 - App Store: the app is published for the Israel storefront only, so the link needs `/il/`. If more regions open, change `STORES.ios` in `src/config.mjs`, `src/site.js` and the texts that mention it (`download.html`, FAQ).
 - App screens were captured from the production app as a guest on 2026-12-23. Retake them when the app's look changes.
