@@ -98,6 +98,12 @@ test('nothing inline that the content policy would block, and no third-party req
   }
 });
 
+test('/admin forwards the staff to the panel, and no page tells about it', () => {
+  const { redirects } = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')).hosting;
+  assert.deepEqual(redirects.filter((r) => r.source.startsWith('/admin')), [{ source: '/admin{,/**}', destination: 'https://taif-app-f0cbb.web.app/', type: 302 }]);
+  for (const text of [...Object.values(pages), read('sitemap.xml'), read('robots.txt')]) assert.ok(!/\/admin|taif-app-f0cbb/.test(text));
+});
+
 test('every image has alt text and a size, and stays light', () => {
   for (const [f, h] of Object.entries(pages)) for (const [t] of h.matchAll(/<img [^>]+>/g)) assert.match(t, /width="\d+".*height="\d+".*alt="/, `${f}: ${t}`);
   for (const f of readdirSync(new URL('img/', dist))) assert.ok(statSync(new URL(`img/${f}`, dist)).size < 110_000, f);
