@@ -1,0 +1,34 @@
+# Taif public website
+
+Arabic-first site for طَيف. Its job is to get people to the app.
+
+- Public address: https://madebytaif.com (Firebase Hosting site `taif-made`, project `taif-app-f0cbb`)
+- Same site on Firebase's own address: https://taif-made.web.app
+
+## Work on it
+
+```sh
+npm install
+npm test          # builds dist/ and checks it
+firebase serve --only hosting --project taif-app-f0cbb
+firebase hosting:channel:deploy qa --only taif-made --expires 2d --project taif-app-f0cbb   # private preview
+npm run deploy    # tests, then deploys the live site
+npm run check     # checks the live site; add an address to check another one
+```
+
+| Where | What |
+|---|---|
+| `src/config.mjs` | Address, store links, contact details, developer link |
+| `src/pages.mjs` | All page text and images |
+| `src/layout.mjs` | Head tags, header, footer, store badges |
+| `src/legal/*.txt` | Privacy and terms, word for word as published |
+| `tools/assets.py` | How the images were made from the shop's own photos and the app's screens |
+
+## Keep these true
+
+- **Never deploy without `:taif-made`.** The default Hosting site of this project is the shop's admin panel.
+- `/`, `/privacy.html`, `/terms.html` and `/contact.html` are built into the released app. They must keep answering 200.
+- The old pages in the repository root still serve `osaidwtd.github.io/taif-site`, which the stores and app 1.0.4 link to. Leave them until those links have moved.
+- App Store: the app is published for the Israel storefront only, so the link needs `/il/`. If more regions open, change `STORES.ios` in `src/config.mjs`, `src/site.js` and the texts that mention it (`download.html`, FAQ).
+- App screens were captured from the production app as a guest on 2026-12-23. Retake them when the app's look changes.
+- Store badges are Apple's and Google's official artwork. Apple offers no Arabic file through its badge service.

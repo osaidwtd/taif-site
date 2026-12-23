@@ -57,7 +57,7 @@ def photo(item):
 def screen(item):
     name, src = item
     im = Image.open(f"{CAP}/{src}.png").convert("RGB")
-    for w in (360, 720): im.resize((w, round(im.height*w/im.width)), Image.LANCZOS).save(f"{IMG}/{name}-{w}.webp", quality=84, method=6)
+    for w in (360, 720): im.resize((w, round(im.height*w/im.width)), Image.LANCZOS).save(f"{IMG}/{name}-{w}.webp", quality=72, method=6)
     return name, [f"720x{round(im.height*720/im.width)}"]
 
 def brand():
