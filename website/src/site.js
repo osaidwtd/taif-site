@@ -43,7 +43,9 @@
     for (const t of tabs) {
       const on = t === tab;
       const panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.classList.toggle('was', !on && panel.classList.contains('on'));
+      const leaves = !on && panel.classList.contains('on');
+      panel.classList.toggle('was', leaves);
+      if (leaves) setTimeout(() => panel.classList.remove('was'), 700); // it stays below until the new one has faded in
       panel.classList.toggle('on', on);
       panel.classList.toggle('draw', on);
       t.setAttribute('aria-selected', on);

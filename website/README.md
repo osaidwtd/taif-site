@@ -22,7 +22,13 @@ npm run check     # checks the live site; add an address to check another one
 | `src/pages.mjs` | All page text and images |
 | `src/layout.mjs` | Head tags, header, footer, store badges |
 | `src/legal/*.txt` | Privacy and terms, word for word as published |
+| `src/site.css` | The look. Colours at the top are the app's own (`AppColors` in `packages/owtd_fly_core`) |
 | `tools/assets.py` | How the images were made from the shop's own photos and the app's screens |
+| `tools/og.html` | Source of `static/og.jpg`, the picture people see when the link is shared |
+
+## The look
+
+Owner, 2026-12-23: the first version was too bold; soft like the app, more brand, professional, not overdone. So: cream and white, soft teal for words and buttons, gold only for the one line of light (the slogan أثر من نور) that runs from the words to the app. The full brand colour appears once, in the last card. Words keep at least 4.5 : 1 against what is behind them.
 
 ## Keep these true
 

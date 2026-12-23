@@ -26,25 +26,30 @@ const GIFTS = [
   ['pouch', [480, 800], [800, 840], 'مقالم قماشية', 'مقلمة قماشية بيضاء برسمة فتاة على ذيل حوت'],
 ];
 
+// "A trace of light": the shop's slogan as one golden line. It comes from the words, passes the pieces and the app, and ends in the heart of the logo.
+const TRACE = `<svg class="trace" viewBox="0 0 100 106" aria-hidden="true"><defs><linearGradient id="light" gradientUnits="userSpaceOnUse" x1="104" y1="56" x2="10" y2="84"><stop offset="0" stop-color="#d4a54b" stop-opacity="0"/><stop offset=".14" stop-color="#d4a54b"/><stop offset=".62" stop-color="#e6c885"/><stop offset="1" stop-color="#d4a54b"/></linearGradient></defs><path pathLength="1" d="M104 57C97 63 87 65 76 62 58 57 43 68 33 82 25 93 11 100 5 89 1 81 3 72 5 63 8 52 4 43 6 32 8 20 14 11 20 14 26 17 21 24 15 21 9 18 12 8.8 18.9 6.9"/><g transform="translate(19.6 4.6) rotate(16)"><path class="heart" d="M0 2.4C-3.2.1-3.4-2.7-1.5-2.9-.6-3 0-2.2 0-1.5 0-2.2.6-3 1.5-2.9 3.4-2.7 3.2.1 0 2.4z"/></g></svg>`;
+
 const home = `
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <img class="hero-mark" src="/img/word-white.webp" width="240" height="169" alt="" fetchpriority="high">
-      <h1>هدايا تحمل كلماتك</h1>
+      <h1>هدايا تحمل <span class="traced">كلماتك<svg viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M217 9C176 3 126 2 84 6 54 9 26 13 3 19"/></svg></span></h1>
       <p class="lead">أكواب ودفاتر وحقائب مطبوعة برسومات وخط عربي، أو قطعة بتصميم خاص نصنعها من صورتك أو فكرتك. تصفّحها واطلبها من تطبيق طَيف.</p>
       ${badges('hero')}
       <p class="note">التطبيق مجاني، وتتصفّحه بدون تسجيل. <a href="/contact.html#ios">لا يظهر لك في App Store؟</a></p>
     </div>
-    <div class="hero-table">
-      ${img('notebook-lutf', [480, 800, 1200], [800, 1200], 'دفتر من طَيف بورود برتقالية كُتب عليه: وليغلبنّ لطفه خوفي', { sizes: '(max-width: 900px) 58vw, 420px', eager: true, cls: 'hero-photo' })}
-      ${phone('screen-home', 'الشاشة الرئيسية في تطبيق طَيف', { eager: true, sizes: '(max-width: 900px) 42vw, 280px' })}
+    <div class="stage">
+      ${TRACE}
+      ${img('notebook-lutf', [480, 800, 1200], [800, 1200], 'دفتر من طَيف بورود برتقالية كُتب عليه: وليغلبنّ لطفه خوفي', { sizes: '(max-width: 900px) 40vw, 260px', eager: true, cls: 'st-a' })}
+      ${img('passports', [480, 800, 1200], [800, 960], 'غلافا جواز سفر من طَيف لزوجين', { sizes: '(max-width: 900px) 38vw, 240px', eager: true, cls: 'st-b' })}
+      ${phone('screen-home', 'الشاشة الرئيسية في تطبيق طَيف', { eager: true, sizes: '(max-width: 900px) 52vw, 290px' })}
+      ${img('enamel-hands', [480, 800, 1200], [800, 840], 'يدان تحملان كوبًا من طَيف كُتب عليه: اللهم استخدمنا ولا تستبدلنا', { sizes: '(max-width: 900px) 34vw, 210px', eager: true, cls: 'st-c' })}
     </div>
   </div>
 </section>
 
 <section class="say" id="phrases" aria-labelledby="say-h">
-  <div class="wrap say-in">
+  <div class="wrap"><div class="card say-in">
     <div class="say-text">
       <h2 id="say-h">لكل شخص جملة تشبهه</h2>
       <p>اختر جملة لترى القطعة التي تحملها.</p>
@@ -55,7 +60,7 @@ const home = `
     <div class="say-stage">
       ${PHRASES.map(([id, widths, size, , kind, alt], i) => `<div class="say-card${i ? '' : ' on'}" role="tabpanel" tabindex="0" id="p-${id}" aria-labelledby="t-${id}">${img(id, widths, size, alt, { sizes: '(max-width: 900px) 92vw, 560px' })}<span class="tag">${kind}</span></div>`).join('\n      ')}
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="gifts" id="gifts" aria-labelledby="gifts-h">
@@ -72,7 +77,7 @@ const home = `
 </section>
 
 <section class="custom" id="custom" aria-labelledby="custom-h">
-  <div class="wrap custom-in">
+  <div class="wrap"><div class="card custom-in">
     <div class="custom-text">
       <h2 id="custom-h">عندك صورة أو فكرة؟ نصنع منها هدية</h2>
       <ol class="steps">
@@ -87,11 +92,11 @@ const home = `
       <figure>${img('custom-photo', [470], [470, 584], 'دفتر عليه رسمة فتاة بحجاب وردي مع ثلاث قطط', { sizes: '(max-width: 760px) 60vw, 300px' })}<figcaption>رسمة مستوحاة من صورة</figcaption></figure>
       <figure>${img('custom-grad', [390], [390, 498], 'دفتر عليه رسمة خرّيجة تحمل كتبًا أمام قبة الصخرة', { sizes: '(max-width: 760px) 60vw, 300px' })}<figcaption>هدية تخرّج</figcaption></figure>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="app" id="app" aria-labelledby="app-h">
-  <div class="wrap">
+  <div class="wrap"><div class="card app-in">
     <div class="head">
       <h2 id="app-h">من التصفّح إلى الاستلام</h2>
       <p>شاشات حقيقية من تطبيق طَيف.</p>
@@ -101,11 +106,12 @@ const home = `
       <li>${phone('screen-mugs', 'شاشة قسم أكواب السيراميك في التطبيق مع الأسعار')}<h3>السعر واضح من البداية</h3><p>ترى سعر كل قطعة وتوفّرها قبل أن تضيفها، وتدفع نقدًا عند الاستلام.</p></li>
       <li>${phone('screen-design', 'شاشة صمّم منتجك في التطبيق')}<h3>اطلب وتابع</h3><p>أرسل صورك لتصميم خاص، وتابع حالة طلبك مع إشعار عند كل تحديث.</p></li>
     </ul></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="about" aria-labelledby="about-h">
   <div class="wrap">
+    <img class="about-mark" src="/img/mark-teal.webp" width="480" height="514" alt="طَيف، أثر من نور" loading="lazy">
     <h2 id="about-h">طَيف حكاية تُنسَج بين اللون والحرف</h2>
     <p>مشروع فلسطيني من جت، متخصّص في الهدايا المطبوعة بتصاميم عربية أصيلة. لسنا مجرّد صُنّاع أشياء، بل نترجم ما نرى بالروح ليظلّ لكل قطعة طيفها الخاص من النور والجمال.</p>
     <p><a class="link" href="${CONTACT.instagram}" target="_blank" rel="noopener">تابع جديدنا على إنستغرام</a></p>
@@ -117,14 +123,14 @@ ${finale('final')}
 
 function finale(place) {
   return `<section class="finale" aria-labelledby="fin-h">
-  <div class="wrap finale-in">
+  <div class="wrap"><div class="card finale-in">
     <img class="finale-mark" src="/img/mark-white.webp" width="640" height="685" alt="طَيف، أثر من نور" loading="lazy">
     <div>
       <h2 id="fin-h">هديتك القادمة في التطبيق</h2>
       ${badges(place)}
       ${qr()}
     </div>
-  </div>
+  </div></div>
 </section>`;
 }
 
@@ -244,8 +250,8 @@ const notFound = `
 export const pages = [
   { id: 'home', file: 'index.html', path: '/', app: true, title: 'طَيف | هدايا مطبوعة وتصاميم خاصة بخط عربي', description: 'أكواب ودفاتر وحقائب وأغلفة جوازات سفر مطبوعة برسومات وخط عربي، وتصميم خاص من صورتك أو فكرتك. حمّل تطبيق طَيف من App Store أو Google Play.', body: home },
   { id: 'download', file: 'download.html', path: '/download.html', app: true, title: 'حمّل تطبيق طَيف لآيفون وأندرويد', description: 'روابط تحميل تطبيق طَيف الرسمية من App Store وGoogle Play. تصفّح الهدايا بدون تسجيل واطلب تصميمك الخاص من صورك.', body: download },
-  { id: 'contact', file: 'contact.html', path: '/contact.html', faq: FAQ, title: 'تواصل مع طَيف | واتساب وأسئلة متكرّرة', description: 'تواصل مع طَيف عبر واتساب أو الهاتف أو البريد أو إنستغرام، واقرأ إجابات عن الطلب والدفع والاستلام والتصميم الخاص.', theme: '#fdfcf9', body: contact },
-  { id: 'privacy', file: 'privacy.html', path: '/privacy.html', title: 'سياسة الخصوصية | طَيف', description: 'سياسة الخصوصية لتطبيق طَيف: ما المعلومات التي نجمعها، وكيف نستخدمها، وكيف تحذف حسابك.', theme: '#fdfcf9', body: legal('privacy', 'سياسة الخصوصية', 'Privacy Policy') },
-  { id: 'terms', file: 'terms.html', path: '/terms.html', title: 'الشروط والأحكام | طَيف', description: 'شروط استخدام تطبيق طَيف: الطلب، المنتجات المخصّصة، التوصيل، الدفع والإلغاء.', theme: '#fdfcf9', body: legal('terms', 'الشروط والأحكام', 'Terms and Conditions') },
+  { id: 'contact', file: 'contact.html', path: '/contact.html', faq: FAQ, title: 'تواصل مع طَيف | واتساب وأسئلة متكرّرة', description: 'تواصل مع طَيف عبر واتساب أو الهاتف أو البريد أو إنستغرام، واقرأ إجابات عن الطلب والدفع والاستلام والتصميم الخاص.', body: contact },
+  { id: 'privacy', file: 'privacy.html', path: '/privacy.html', title: 'سياسة الخصوصية | طَيف', description: 'سياسة الخصوصية لتطبيق طَيف: ما المعلومات التي نجمعها، وكيف نستخدمها، وكيف تحذف حسابك.', body: legal('privacy', 'سياسة الخصوصية', 'Privacy Policy') },
+  { id: 'terms', file: 'terms.html', path: '/terms.html', title: 'الشروط والأحكام | طَيف', description: 'شروط استخدام تطبيق طَيف: الطلب، المنتجات المخصّصة، التوصيل، الدفع والإلغاء.', body: legal('terms', 'الشروط والأحكام', 'Terms and Conditions') },
   { id: 'lost', file: '404.html', path: '/404.html', noindex: true, title: 'الصفحة غير موجودة | طَيف', description: 'الصفحة غير موجودة.', body: notFound },
 ];

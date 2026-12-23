@@ -31,7 +31,7 @@ export const layout = (page, v) => `<!DOCTYPE html>
 <title>${page.title}</title>
 <meta name="description" content="${page.description}">
 ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${page.path}">`}
-<meta name="theme-color" content="${page.theme || '#77b5b0'}">
+<meta name="theme-color" content="#fdfcf9">
 <meta name="apple-itunes-app" content="app-id=${STORES.iosId}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="طَيف">
@@ -48,8 +48,8 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/tajawal-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/tajawal-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/tajawal-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${v['site.css']}">
 <script src="/site.js?v=${v['site.js']}" defer></script>
 <script type="application/ld+json">${JSON.stringify(jsonLd(page)).replace(/</g, '\\u003c')}</script>
@@ -58,7 +58,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="طَيف، الصفحة الرئيسية"><img src="/img/word-ink.webp" width="240" height="169" alt="طَيف"></a>
+    <a class="brand" href="/" aria-label="طَيف، الصفحة الرئيسية"><img src="/img/word-teal.webp" width="480" height="338" alt="طَيف"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-label">القائمة</span><i aria-hidden="true"></i></button>
     <nav id="nav" aria-label="القائمة الرئيسية">
       ${NAV.map(([href, label]) => `<a href="${href}"${href === page.path ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
@@ -72,7 +72,7 @@ ${page.body}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <img src="/img/word-white.webp" width="240" height="169" alt="طَيف" loading="lazy">
+      <img src="/img/word-teal.webp" width="480" height="338" alt="طَيف" loading="lazy">
       <p>هدايا مطبوعة برسومات وخط عربي، من جت.</p>
     </div>
     <nav aria-label="الموقع"><h2>الموقع</h2><a href="/#gifts">الهدايا</a><a href="/#custom">تصميم خاص</a><a href="/download.html">تحميل التطبيق</a></nav>

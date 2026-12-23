@@ -1,6 +1,11 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><link rel="stylesheet" href="/site.css"><style>
-body{width:1200px;height:630px;overflow:hidden;background:#77b5b0;position:relative;isolation:isolate}
-body::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/img/wrap-ink.webp) center top/780px;opacity:.13}
-.t{position:absolute;right:70px;top:88px;width:610px}.t img{width:250px;margin-bottom:26px}h1{font-size:92px;line-height:1.12}.t p{font-size:33px;line-height:1.5;margin-top:26px;font-weight:700}
-.p{position:absolute;left:70px;top:-26px;width:420px;rotate:-3deg;border-radius:8px;box-shadow:0 24px 48px -12px rgb(16 51 47/.5)}</style>
-<img class="p" src="/img/notebook-lutf-1200.webp"><div class="t"><img src="/img/word-white.webp"><h1>هدايا تحمل كلماتك</h1><p>أكواب ودفاتر وحقائب بخط عربي، وتصميم خاص من صورتك.</p></div></html>
+/* The picture for WhatsApp, Instagram and Facebook. Put this file into dist/, serve dist/, photograph it at 1200 x 630 and save it as static/og.jpg. */
+body{width:1200px;height:630px;overflow:hidden;position:relative;isolation:isolate}
+body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(700px 480px at 25% 55%,#d3ebe4 0,rgb(211 235 228/0) 76%),radial-gradient(640px 420px at 92% 4%,#fbebc8 0,rgb(251 235 200/0) 74%)}
+body::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.045;background:url(/img/wrap-ink.webp) center top/780px auto}
+.t{position:absolute;right:64px;top:52px;width:520px}.t>img{width:216px;margin-bottom:14px}
+.t h1{font-size:86px;line-height:1.2}.t p{font-size:31px;line-height:1.5;margin-top:32px;color:var(--ink)}
+.traced svg{animation:none}.trace path{animation:none!important}
+.stage{position:absolute;left:52px;top:36px;width:530px;aspect-ratio:1/1.06}.stage *{animation:none!important}</style>
+<div class="t"><img src="/img/word-teal.webp"><h1>هدايا تحمل <span class="traced">كلماتك<svg viewBox="0 0 220 22" preserveAspectRatio="none"><path d="M217 9C176 3 126 2 84 6 54 9 26 13 3 19"/></svg></span></h1><p>أكواب ودفاتر وحقائب بخط عربي، وتصميم خاص من صورتك.</p></div>
+<div class="stage"><svg class="trace" viewBox="0 0 100 106" aria-hidden="true"><defs><linearGradient id="light" gradientUnits="userSpaceOnUse" x1="104" y1="56" x2="10" y2="84"><stop offset="0" stop-color="#d4a54b" stop-opacity="0"/><stop offset=".14" stop-color="#d4a54b"/><stop offset=".62" stop-color="#e6c885"/><stop offset="1" stop-color="#d4a54b"/></linearGradient></defs><path pathLength="1" d="M104 57C97 63 87 65 76 62 58 57 43 68 33 82 25 93 11 100 5 89 1 81 3 72 5 63 8 52 4 43 6 32 8 20 14 11 20 14 26 17 21 24 15 21 9 18 12 8.8 18.9 6.9"/><g transform="translate(19.6 4.6) rotate(16)"><path class="heart" d="M0 2.4C-3.2.1-3.4-2.7-1.5-2.9-.6-3 0-2.2 0-1.5 0-2.2.6-3 1.5-2.9 3.4-2.7 3.2.1 0 2.4z"/></g></svg><img class="st-a" src="/img/notebook-lutf-800.webp"><img class="st-b" src="/img/passports-800.webp"><div class="phone"><img src="/img/screen-home-720.webp"></div><img class="st-c" src="/img/enamel-hands-800.webp"></div></html>

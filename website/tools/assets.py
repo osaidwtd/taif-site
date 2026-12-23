@@ -67,8 +67,9 @@ def brand():
     word = a.crop((0, 0, a.width, round(a.height*.665)))
     word = word.crop(word.getbbox())
     full = tint(a, (255, 255, 255)); full.resize((640, round(a.height*640/a.width)), Image.LANCZOS).save(f"{IMG}/mark-white.webp", quality=90, method=6)
-    w = tint(word, (255, 255, 255)); w.resize((240, round(word.height*240/word.width)), Image.LANCZOS).save(f"{IMG}/word-white.webp", quality=92, method=6)
-    tint(word, (16, 51, 47)).resize((240, round(word.height*240/word.width)), Image.LANCZOS).save(f"{IMG}/word-ink.webp", quality=92, method=6)
+    w = tint(word, (255, 255, 255))
+    for name, alpha in (("word", word), ("mark", a)):  # the app's own teal, for light backgrounds
+        tint(alpha, (0x2d, 0x82, 0x75)).resize((480, round(alpha.height*480/alpha.width)), Image.LANCZOS).save(f"{IMG}/{name}-teal.webp", quality=90, method=6)
     TEAL = (0x77, 0xB5, 0xB0)
     def disc(size, pad, circle=True, src=full):
         s = size*4; im = Image.new("RGBA", (s, s), TEAL + (0 if circle else 255,))
@@ -76,7 +77,6 @@ def brand():
         m = src.copy(); k = s*(1-2*pad); m.thumbnail((k, k), Image.LANCZOS)
         im.alpha_composite(m, ((s-m.width)//2, (s-m.height)//2)); return im.resize((size, size), Image.LANCZOS)
     disc(96, .14, src=w).save(f"{IMG}/logo-96.webp", quality=92)
-    disc(192, .17, src=full).save(f"{IMG}/logo-192.webp", quality=92)
     disc(48, .1, src=w).save(f"{OUT}/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     disc(96, .1, src=w).save(f"{OUT}/favicon-96.png")
     disc(180, .15, circle=False).convert("RGB").save(f"{OUT}/apple-touch-icon.png")
@@ -89,7 +89,7 @@ def brand():
 def fonts():
     # The app's files hold Arabic only. static/fonts/tajawal-latin-*.woff2 come from Google Fonts (same family, OFL).
     from fontTools import subset
-    for w in ("Regular", "Medium", "Bold", "ExtraBold"):
+    for w in ("Regular", "Medium", "Bold"):
         o = subset.Options(); o.flavor = "woff2"; o.layout_features = ["*"]
         f = subset.load_font(f"{APP}/assets/fonts/Tajawal-{w}.ttf", o)
         s = subset.Subsetter(o); s.populate(unicodes=[*range(0x20, 0x17f), *range(0x600, 0x700), *range(0x2000, 0x2070), 0x20aa, 0x2190, 0x2192, *range(0xfb50, 0xff00)]); s.subset(f)

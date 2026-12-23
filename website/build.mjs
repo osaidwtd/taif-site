@@ -22,7 +22,7 @@ for (const file of ['site.css', 'site.js']) {
 }
 
 for (const os of ['ios', 'android']) {
-  const svg = await QRCode.toString(STORES[os], { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#10332f', light: '#ffffff' } });
+  const svg = await QRCode.toString(STORES[os], { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#1f4f47', light: '#ffffff' } });
   writeFileSync(join(dist, 'img', `qr-${os}.svg`), svg);
 }
 
@@ -33,7 +33,7 @@ writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(join(dist, 'site.webmanifest'), JSON.stringify({
   name: 'طَيف', short_name: 'طَيف', lang: 'ar', dir: 'rtl', start_url: '/', display: 'browser',
-  background_color: '#77b5b0', theme_color: '#77b5b0',
+  background_color: '#fdfcf9', theme_color: '#fdfcf9',
   icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })),
 }));
 console.log(`built ${pages.length} pages`);
