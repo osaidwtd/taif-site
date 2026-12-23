@@ -8,7 +8,8 @@
       { "source": "/terms", "destination": "/terms.html", "type": 301 },
       { "source": "/contact", "destination": "/contact.html", "type": 301 },
       { "source": "/support", "destination": "/contact.html", "type": 301 },
-      { "source": "/download", "destination": "/download.html", "type": 301 }
+      { "source": "/download", "destination": "/download.html", "type": 301 },
+      { "source": "/admin{,/**}", "destination": "https://taif-app-f0cbb.web.app/", "type": 302 }
     ],
     "headers": [
       {
