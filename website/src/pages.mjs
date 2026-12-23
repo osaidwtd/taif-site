@@ -53,7 +53,7 @@ const home = `
       </div>
     </div>
     <div class="say-stage">
-      ${PHRASES.map(([id, widths, size, , kind, alt], i) => `<figure role="tabpanel" id="p-${id}" aria-labelledby="t-${id}"${i ? '' : ' class="on"'}>${img(id, widths, size, alt, { sizes: '(max-width: 900px) 92vw, 560px' })}<figcaption class="tag">${kind}</figcaption></figure>`).join('\n      ')}
+      ${PHRASES.map(([id, widths, size, , kind, alt], i) => `<div class="say-card${i ? '' : ' on'}" role="tabpanel" tabindex="0" id="p-${id}" aria-labelledby="t-${id}">${img(id, widths, size, alt, { sizes: '(max-width: 900px) 92vw, 560px' })}<span class="tag">${kind}</span></div>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -65,7 +65,7 @@ const home = `
       <p>في التطبيق أكثر من 150 قطعة موزّعة على 13 قسمًا، من كوب القهوة إلى غلاف جواز السفر. هذه بعضها.</p>
     </div>
     <ul class="mosaic">
-      ${GIFTS.map(([id, widths, size, label, alt]) => `<li class="m-${id}">${img(id, widths, size, alt, { sizes: `(max-width: 760px) ${/spiral|bookmark/.test(id) ? 92 : 46}vw, 40vw` })}<span class="tag">${label}</span></li>`).join('\n      ')}
+      ${GIFTS.map(([id, widths, size, label, alt]) => `<li class="m-${id}">${img(id, widths, size, alt, { sizes: `(max-width: 760px) ${/spiral|bookmark/.test(id) ? '92vw, 40vw' : '46vw, 20vw'}` })}<span class="tag">${label}</span></li>`).join('\n      ')}
     </ul>
     <p class="after"><a class="btn" href="/download.html" data-store-link>شاهد كل القطع في التطبيق</a></p>
   </div>
@@ -76,7 +76,7 @@ const home = `
     <div class="custom-text">
       <h2 id="custom-h">عندك صورة أو فكرة؟ نصنع منها هدية</h2>
       <ol class="steps">
-        <li><h3>أرسل طلبك</h3><p>اختر نوع القطعة من قسم «تصميمك» في التطبيق، وأرفق ما يصل إلى 5 صور مع ملاحظاتك.</p></li>
+        <li><h3>أرسل طلبك</h3><p>افتح طلب التصميم الخاص في التطبيق، اختر نوع القطعة، وأرفق ما يصل إلى 5 صور مع ملاحظاتك.</p></li>
         <li><h3>نتواصل معك</h3><p>نتفق معًا على الاسم والجملة والألوان وكل التفاصيل.</p></li>
         <li><h3>استلم هديتك</h3><p>تستلمها من جت بدون رسوم، أو نوصلها إلى بيتك.</p></li>
       </ol>
@@ -94,13 +94,13 @@ const home = `
   <div class="wrap">
     <div class="head">
       <h2 id="app-h">من التصفّح إلى الاستلام</h2>
-      <p>هذه شاشات من التطبيق كما هو اليوم.</p>
+      <p>شاشات حقيقية من تطبيق طَيف.</p>
     </div>
-    <ul class="screens">
+    <div class="screens-scroll" role="region" aria-label="شاشات التطبيق" tabindex="0"><ul class="screens">
       <li>${phone('screen-store', 'شاشة المتجر في التطبيق تعرض الأقسام')}<h3>تصفّح بحرّية</h3><p>كل الأقسام مفتوحة أمامك بدون حساب. تسجّل برقم هاتفك عند الطلب فقط.</p></li>
       <li>${phone('screen-mugs', 'شاشة قسم أكواب السيراميك في التطبيق مع الأسعار')}<h3>السعر واضح من البداية</h3><p>ترى سعر كل قطعة وتوفّرها قبل أن تضيفها، وتدفع نقدًا عند الاستلام.</p></li>
       <li>${phone('screen-design', 'شاشة صمّم منتجك في التطبيق')}<h3>اطلب وتابع</h3><p>أرسل صورك لتصميم خاص، وتابع حالة طلبك مع إشعار عند كل تحديث.</p></li>
-    </ul>
+    </ul></div>
   </div>
 </section>
 
@@ -163,7 +163,7 @@ const download = `
 
 const FAQ = [
   ['هل أحتاج إلى حساب؟', 'لا تحتاج إلى حساب للتصفّح أو لإضافة القطع إلى السلة. تسجّل برقم هاتفك عند إرسال الطلب فقط.'],
-  ['كيف أطلب تصميمًا خاصًا؟', 'افتح قسم «تصميمك» في التطبيق، اختر نوع القطعة، وأرفق ما يصل إلى 5 صور مع ملاحظاتك. نتواصل معك بعدها لنتفق على التفاصيل.'],
+  ['كيف أطلب تصميمًا خاصًا؟', 'افتح طلب التصميم الخاص في التطبيق، اختر نوع القطعة، وأرفق ما يصل إلى 5 صور مع ملاحظاتك. نتواصل معك بعدها لنتفق على التفاصيل.'],
   ['كيف أدفع؟', 'نقدًا عند الاستلام.'],
   ['كيف أستلم طلبي؟', 'تستلمه بنفسك من جت بدون رسوم، أو تختار التوصيل إلى عنوانك. تظهر رسوم التوصيل في التطبيق قبل تأكيد الطلب.'],
   ['وصلتني قطعة فيها عيب، ماذا أفعل؟', 'تواصل معنا خلال 48 ساعة من الاستلام ونستبدلها مجانًا. تجد تفاصيل الاستبدال والإلغاء، بما فيها ما يخصّ القطع المصنوعة بتصميم خاص، في <a href="/terms.html">الشروط والأحكام</a>.'],

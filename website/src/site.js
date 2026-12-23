@@ -28,6 +28,7 @@
   btn.addEventListener('click', () => menu(!nav.classList.contains('open')));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
   document.addEventListener('click', (e) => { if (!top.contains(e.target)) menu(false); });
+  top.addEventListener('focusout', (e) => { if (e.relatedTarget && !top.contains(e.relatedTarget)) menu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); btn.focus(); } });
 
   // Choose a sentence

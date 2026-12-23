@@ -83,8 +83,8 @@ def brand():
     disc(192, .15, circle=False).convert("RGB").save(f"{OUT}/icon-192.png")
     disc(512, .18, circle=False).convert("RGB").save(f"{OUT}/icon-512.png")
     p = Image.open(f"{APP}/assets/patterns/wrapper-pattern.png").getchannel("A")
-    p = p.resize((1100, round(p.height*1100/p.width)), Image.LANCZOS)
-    tint(p, (16, 51, 47)).save(f"{IMG}/wrap-ink.webp", quality=60, alpha_quality=70, method=6)
+    p = p.resize((900, round(p.height*900/p.width)), Image.LANCZOS)
+    tint(p, (16, 51, 47)).save(f"{IMG}/wrap-ink.webp", quality=30, alpha_quality=40, method=6)
 
 def fonts():
     # The app's files hold Arabic only. static/fonts/tajawal-latin-*.woff2 come from Google Fonts (same family, OFL).
