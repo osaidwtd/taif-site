@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { CONTACT, DEVELOPER, SITE, STORES } from '../src/config.mjs';
+import { CONTACT, DEVELOPER, LEGAL_ADDED, LEGAL_UPDATED, SITE, STORES } from '../src/config.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (f) => readFileSync(new URL(f, dist), 'utf8');
@@ -58,15 +58,19 @@ test('both real store links are on every page that sells the app', () => {
   for (const f of html) assert.ok(pages[f].includes('data-store-link'), `${f} header button`);
 });
 
-test('legal pages carry the published wording, unchanged, in both languages', () => {
+test('legal pages carry the published wording in both languages, plus the approved additions and nothing else', () => {
   for (const name of ['privacy', 'terms']) {
     const old = readFileSync(new URL(`../../${name}.html`, import.meta.url), 'utf8');
     for (const lang of ['ar', 'en']) {
       const before = old.match(new RegExp(`id="content-${lang}"[^>]*>([\\s\\S]*?)</div>`))[1];
       const now = pages[`${name}.html`].match(new RegExp(`<section id="${lang}"[\\s\\S]*?</section>`))[0].replace(/^[\s\S]*?<p class="note">.*?<\/p>/, '');
-      assert.equal(words(text(now)), words(text(before)), `${name} ${lang}`);
+      const added = LEGAL_ADDED[name]?.[lang];
+      const said = words(text(now)).split(added ? `${words(added)} ` : '\0');
+      assert.equal(said.length, added ? 2 : 1, `${name} ${lang}: the addition appears once`);
+      assert.equal(said.join(''), words(text(before)), `${name} ${lang}`);
+      assert.ok(pages[`${name}.html`].includes(LEGAL_UPDATED[name][lang]), `${name} ${lang} date`);
     }
-    assert.ok(old.includes(pages[`${name}.html`].match(/آخر تحديث: [^<]+/)[0]), `${name} date`);
+    if (!LEGAL_ADDED[name]) assert.ok(old.includes(pages[`${name}.html`].match(/آخر تحديث: [^<]+/)[0]), `${name}: no change, so the old date`);
   }
 });
 

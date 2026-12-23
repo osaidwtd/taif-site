@@ -20,7 +20,14 @@ export const CONTACT = {
 };
 
 export const DEVELOPER = 'https://owtdfly.com';
+// What was added to the wording of the first version, word for word. The tests allow these sentences and nothing else.
+export const LEGAL_ADDED = {
+  privacy: {
+    ar: 'الصور والنصوص التي ترسلها إلينا: صور وأفكار التصميم الخاص، وصورة حسابك، والملاحظات التي تضيفها إلى طلبك.',
+    en: 'Photos and Text You Send Us: pictures and ideas for a custom design, your profile photo, and notes you add to an order.',
+  },
+};
 export const LEGAL_UPDATED = {
-  privacy: { ar: '20 فبراير 2026', en: 'February 20, 2026' },
+  privacy: { ar: '23 ديسمبر 2026', en: 'December 23, 2026' },
   terms: { ar: '29 يناير 2026', en: 'January 29, 2026' },
 };

@@ -14,6 +14,7 @@
 
 • Order Information: Details about orders you place, including products, quantities, delivery preferences, and order history.
 
+• Photos and Text You Send Us: pictures and ideas for a custom design, your profile photo, and notes you add to an order.
 • FCM Token: For sending push notifications related to order status and promotional offers.
 
 3. USE OF INFORMATION
