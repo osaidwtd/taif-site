@@ -28,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.25rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 500 1.125rem/1.75 Tajawal, "Geeza Pro", Arial, sans-serif; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -183,7 +183,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ways strong { font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 800; text-align: right; overflow-wrap: anywhere; }
 .faq { padding-bottom: var(--band); }
 .faq-in { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
-details { border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+details { border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
 details:last-child { border-bottom: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0 .95rem; font-weight: 700; font-size: 1.25rem; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -201,7 +201,7 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 .legal li::before { content: ""; position: absolute; inset-inline-start: 0; top: .72em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--paper); }
 .legal section + section { margin-top: 4rem; }
 .js .legal section[hidden] { display: none; }
-.js .legal section { margin-top: 0; }
+.js .legal section { margin-top: 0; scroll-margin-top: 12rem; } /* #en keeps the language buttons in view */
 .lang { display: none; gap: .3rem; margin-bottom: 2rem; }
 .js .lang { display: flex; }
 .lang button { min-height: 2.75rem; padding: .4rem 1.2rem .2rem; border: 0; border-radius: 10px; background: var(--mist); font-weight: 700; }

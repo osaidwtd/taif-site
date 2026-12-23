@@ -10,6 +10,8 @@
   const store = badge ? badge.href : os === 'ios' ? 'https://apps.apple.com/il/app/id6759470182' : 'https://play.google.com/store/apps/details?id=com.taif.app';
   if (os) {
     root.dataset.os = os;
+    // The store app takes over from here. A new tab would only be left behind empty.
+    document.querySelectorAll(`.badge-${os}`).forEach((a) => a.removeAttribute('target'));
     for (const a of document.querySelectorAll('[data-store-link]')) {
       a.href = store;
       if ('storeLabel' in a.dataset) a.textContent = os === 'ios' ? 'افتح App Store' : 'افتح Google Play';
@@ -71,6 +73,11 @@
     };
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang(b.dataset.lang); history.replaceState(null, '', b.dataset.lang === 'en' ? '#en' : location.pathname); }));
     lang(location.hash === '#en' ? 'en' : 'ar');
+    addEventListener('hashchange', () => {
+      if (!['', '#ar', '#en'].includes(location.hash)) return;
+      lang(location.hash === '#en' ? 'en' : 'ar');
+      scrollTo({ top: 0, behavior: 'instant' });
+    });
   }
 
   // A link such as contact.html#ios opens its answer.
