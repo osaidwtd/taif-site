@@ -159,7 +159,7 @@ const download = `
       <p class="note"><a href="/contact.html#ios">لا يظهر لك التطبيق؟ اقرأ ما يمكنك فعله.</a></p>
     </div>
     <div class="get-phones">
-      ${phone('screen-product', 'صفحة كوب سيراميك الأصدقاء في التطبيق مع السعر وزر الإضافة للسلة', { eager: true })}
+      ${phone('screen-product', 'صفحة قنينة حرارية كُتب عليها: بالرفيق لا بالطريق، في التطبيق مع السعر وزر الإضافة للسلة', { eager: true })}
       ${phone('screen-store', 'شاشة المتجر في التطبيق', { eager: true })}
     </div>
   </div>
