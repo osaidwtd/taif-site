@@ -407,14 +407,18 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 .access-one input:checked + span { border-color: var(--teal-ink); background: var(--teal-ink); color: #fff; font-weight: 700; }
 .access-one input:focus-visible + span { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
 .access-more { border-top: 1px solid var(--line); }
-.access-more label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 46px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.access-more label { position: relative; display: flex; align-items: center; min-height: 46px; padding-inline-end: calc(50px + 1rem); border-bottom: 1px solid var(--line); }
 .access-more label span { padding-top: .15rem; }
-.access-more input { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 0; border: 2px solid #71807c; border-radius: 15px; background: var(--card); cursor: pointer; transition: background .2s, border-color .2s; }
-.access-more input::before { content: ""; position: absolute; top: 4px; inset-inline-start: 4px; width: 18px; height: 18px; border-radius: 50%; background: #71807c; transition: translate .2s var(--ease), background .2s; }
-.access-more input:checked { border-color: var(--teal-ink); background: var(--teal-ink); }
-.access-more input:checked::before { background: #fff; translate: 20px 0; }
-[dir="rtl"] .access-more input:checked::before { translate: -20px 0; }
+/* The switch lies over its whole line and is drawn at the end of it. */
+.access-more input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.access-more input::before, .access-more input::after { content: ""; box-sizing: border-box; position: absolute; top: 50%; translate: 0 -50%; }
+.access-more input::before { inset-inline-end: 0; width: 50px; height: 30px; border: 2px solid #71807c; border-radius: 15px; background: var(--card); transition: background .2s, border-color .2s; }
+.access-more input::after { inset-inline-end: 26px; width: 18px; height: 18px; border-radius: 50%; background: #71807c; transition: translate .2s var(--ease), background .2s; }
+.access-more input:checked::before { border-color: var(--teal-ink); background: var(--teal-ink); }
+.access-more input:checked::after { background: #fff; translate: 20px -50%; }
+[dir="rtl"] .access-more input:checked::after { translate: -20px -50%; }
 @media not all and (any-pointer: fine) { .access-more .access-cursor { display: none; } } /* a finger has no pointer */
+.access-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .access-foot .btn { border: 0; }
 .access-foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-inline: -1.5rem; padding: .8rem 1.5rem; background: var(--card); border-top: 1px solid var(--line); }
 .access-reset { min-height: 44px; padding: .3rem .4rem .15rem; border: 0; border-radius: 12px; background: none; color: var(--teal-ink); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
@@ -502,19 +506,19 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 [data-colors="contrast"] :is(.tag, .getbar) { background: #000; color: #fff; box-shadow: 0 0 0 2px #fff; }
 [data-colors="contrast"] .phone { background: #000; box-shadow: 0 0 0 2px #fff; }
 [data-colors="contrast"] :is(.brand img, .foot-brand img, .about-mark) { filter: brightness(0) invert(1); }
-[data-colors="contrast"] :is(.access-one span, .access-more input) { border-color: #fff; }
-[data-colors="contrast"] .access-more input::before { background: #fff; }
-[data-colors="contrast"] .access-more input:checked { border-color: #ffe45c; }
-[data-colors="contrast"] .access-more input:checked::before { background: #000; }
+[data-colors="contrast"] .access-one span, [data-colors="contrast"] .access-more input::before { border-color: #fff; }
+[data-colors="contrast"] .access-more input::after { background: #fff; }
+[data-colors="contrast"] .access-more input:checked::before { border-color: #ffe45c; }
+[data-colors="contrast"] .access-more input:checked::after { background: #000; }
 [data-colors="contrast"] :is(main, .foot) a:not(.badge, .btn) { text-decoration: underline; text-underline-offset: .25em; }
 [data-colors="contrast"] .finale :focus-visible { outline-color: #ffe45c; }
 
 /* The high contrast of the computer itself (Windows) takes backgrounds and shadows away: buttons get a border, and what is chosen its colour back. */
 @media (forced-colors: active) {
   .btn, .access-foot .btn, .access, .js .access-btn, .menu-btn { border: 1.5px solid; }
-  .access-one input:checked + span, .access-more input:checked { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
-  .access-more input::before { forced-color-adjust: none; background: ButtonText; }
-  .access-more input:checked::before { background: HighlightText; }
+  .access-one input:checked + span, .access-more input:checked::before { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .access-more input::after { forced-color-adjust: none; background: ButtonText; }
+  .access-more input:checked::after { background: HighlightText; }
   .access-x i { forced-color-adjust: none; color: ButtonText; }
 }
 @media print { .js .access-btn { display: none; } }
