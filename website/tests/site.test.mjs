@@ -89,18 +89,34 @@ test('search files point at the public domain', () => {
 });
 
 test('nothing inline that the content policy would block, and no third-party requests', () => {
-  const csp = readFileSync(new URL('../firebase.json', import.meta.url), 'utf8');
-  assert.match(csp, /"site": "taif-made"/);
-  assert.ok(!/unsafe-/.test(csp));
+  const { site, headers } = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')).hosting;
+  assert.equal(site, 'taif-made');
+  const own = headers.filter((rule) => !rule.source.startsWith('/admin'));
+  assert.match(JSON.stringify(own), /default-src 'none'; script-src 'self'; style-src 'self';/);
+  assert.ok(!/unsafe-/.test(JSON.stringify(own)));
   for (const [f, h] of Object.entries(pages)) {
     assert.ok(!/ style="| on[a-z]+="|<style|<script>/.test(h), f);
     assert.ok(!/(?:src|srcset)="https?:/.test(h), f);
   }
 });
 
-test('/admin forwards the staff to the panel, and no page tells about it', () => {
-  const { redirects } = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')).hosting;
-  assert.deepEqual(redirects.filter((r) => r.source.startsWith('/admin')), [{ source: '/admin{,/**}', destination: 'https://taif-app-f0cbb.web.app/', type: 302 }]);
+test('/admin leads the staff to the panel, and no page tells about it', () => {
+  const { redirects, rewrites, headers } = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')).hosting;
+  const forwards = redirects.filter((r) => r.source.startsWith('/admin'));
+  if (existsSync(new URL('admin/', dist))) {
+    // the panel itself stands here, with its own and stricter protection
+    assert.deepEqual(forwards, []);
+    assert.deepEqual(rewrites, [{ source: '/admin{,/!(assets){,/**}}', destination: '/admin/index.html' }]);
+    for (const [, ref] of read('admin/index.html').matchAll(/(?:src|href)="(\/[^"]*)"/g)) assert.ok(existsSync(new URL(ref.slice(1), dist)), ref);
+    const has = (source) => Object.fromEntries(headers.find((rule) => rule.source === source).headers.map((h) => [h.key, h.value]));
+    const panel = has('/admin{,/**}');
+    assert.match(panel['X-Robots-Tag'], /noindex/);
+    assert.match(panel['Content-Security-Policy'], /default-src 'none'.*frame-ancestors 'none'/);
+    assert.equal(panel['Cache-Control'], 'no-cache');
+    assert.ok(!('X-Robots-Tag' in has('!/admin{,/**}')), 'the shop itself is found by search engines');
+  } else {
+    assert.deepEqual(forwards, [{ source: '/admin{,/**}', destination: 'https://taif-app-f0cbb.web.app/', type: 302 }]);
+  }
   for (const text of [...Object.values(pages), read('sitemap.xml'), read('robots.txt')]) assert.ok(!/\/admin|taif-app-f0cbb/.test(text));
 });
 
