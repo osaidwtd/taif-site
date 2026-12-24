@@ -233,6 +233,24 @@ async function menu(browser, engine) {
     await p.waitForTimeout(150); s = await is(p); must('the other tab follows', !s.colors, s);
     await p.goBack(); s = await is(p); must('back', !s.colors, s);
   }, null);
+  // Heard with TalkBack on 24 December 2026: every choice came twice, the reset said nothing, and "to the content" read the whole page in one go.
+  await run('a screen reader stops once at every choice, and hears the reset', async (p, must) => {
+    await p.click('.access-btn'); const tree = await p.locator('#access').ariaSnapshot();
+    const titles = await p.locator('#access legend').allTextContents(), loose = (tree.match(/^\s*- text: .*$/gm) || []).filter((l) => !titles.includes(l.replace(/^\s*- text: /, '')));
+    must('no loose words beside the choices', !loose.length, loose); must('all choices have their names', (tree.match(/- (radio|switch|checkbox) "[^"]+"/g) || []).length === await p.locator('#access input:visible').count(), tree);
+    must('the button has its name once', !(await p.getAttribute('.access-btn', 'title')), 'title');
+    for (const time of ['once', 'a second time']) { await p.click('label:has(input[value=lg])'); await p.evaluate(() => { document.querySelector('.access-said').textContent = ''; }); await p.click('.access-reset'); await p.waitForTimeout(300); must(`the reset is said ${time}`, (await p.textContent('.access-said')).trim().length > 5, await p.textContent('.access-said')); }
+    await p.click('.access-done, [data-access-close]'); await p.click('.access-btn'); must('opened again it no longer speaks of the reset', (await p.textContent('.access-said')).trim() === '', await p.textContent('.access-said'));
+    must('a piece with a sentence is no stop of its own', !(await p.locator('[role=tabpanel][tabindex]').count()), 'tabindex');
+  });
+  for (const page of PAGES) if (ONLY.test(`menu  ${engine}  to the content /${page}`)) {
+    const p = await visit(browser, {}, page, { viewport: { width: 390, height: 844 } }); const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab'; const faults = [];
+    await p.focus('.skip'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    const at = await p.evaluate(() => { const e = document.querySelector(document.querySelector('.skip').getAttribute('href')), b = e?.getBoundingClientRect(); return e && { what: e.tagName, long: e.textContent.trim().length, top: Math.round(b.top), seen: e.checkVisibility() && b.top >= 0 && b.top < innerHeight / 2, free: !e.contains(document.querySelector('.top')) && document.elementFromPoint(b.left + b.width / 2, b.top + 4)?.closest('.top') == null }; });
+    if (!at || at.long > 60 || !at.seen || !at.free) faults.push(`leads to ${JSON.stringify(at)}`);
+    await p.keyboard.press(tab); if (!(await p.evaluate(() => !!document.activeElement.closest('main')))) faults.push(`and the next key to ${await p.evaluate(() => document.activeElement.outerHTML.slice(0, 80))}`);
+    ok(`menu  ${engine}  to the content /${page}`, faults); await p.context().close();
+  }
   await run('a press beside it closes it', async (p, must) => { await p.click('.access-btn'); await p.mouse.click(1200, 60); const s = await is(p); must('closed', !s.open, s); });
   for (const [width, height] of [[320, 568], [390, 844], [412, 915], [820, 1180], [1180, 820]]) for (const choice of [{}, { text: 'lg' }, { spacing: true }, { text: 'lg', spacing: true }]) await run(`the button keeps off the download bar, ${width}x${height} ${say(choice)}`, async (p, must) => {
     for (const part of [.2, .5, .8]) {

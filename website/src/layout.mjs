@@ -17,16 +17,18 @@ const NAV = [['/#gifts', 'الهدايا'], ['/#custom', 'تصميم خاص'], [
 const TEXT = [['', 'عادي'], ['lg', 'كبير'], ['xl', 'كبير جدًا'], ['xxl', 'مضاعف']];
 const COLORS = [['', 'عادية'], ['contrast', 'تباين عالٍ'], ['gray', 'رمادية'], ['invert', 'معكوسة']];
 const SWITCHES = [['links', 'إبراز الروابط'], ['headings', 'إبراز العناوين'], ['font', 'خط أوضح'], ['spacing', 'تباعد أكبر للنص'], ['motion', 'إيقاف الحركة'], ['cursor', 'مؤشّر كبير'], ['images', 'إخفاء الصور']];
-const choice = (name, legend, options) => `<fieldset class="access-one"><legend>${legend}</legend><div>${options.map(([value, label]) => `<label><input type="radio" name="${name}" value="${value}"${value ? '' : ' checked'}><span>${label}</span></label>`).join('')}</div></fieldset>`;
+// Each control lies over its whole line and has its name itself. TalkBack would otherwise stop twice, at the control and at the same words again.
+const choice = (name, legend, options) => `<fieldset class="access-one"><legend>${legend}</legend><div>${options.map(([value, label]) => `<label><input type="radio" name="${name}" value="${value}" aria-label="${label}"${value ? '' : ' checked'}><span aria-hidden="true">${label}</span></label>`).join('')}</div></fieldset>`;
 
-const ACCESS_BUTTON = `<button class="access-btn" type="button" aria-haspopup="dialog" aria-label="إتاحة الوصول" title="إتاحة الوصول"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2.1"/><path d="M4.2 8.6c2.6.9 5.2 1.3 7.8 1.3s5.2-.4 7.8-1.3M12 9.9v5M12 14.9l-3.3 6.6M12 14.9l3.3 6.6"/></svg></button>`;
+const ACCESS_BUTTON = `<button class="access-btn" type="button" aria-haspopup="dialog" aria-label="إتاحة الوصول"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2.1"/><path d="M4.2 8.6c2.6.9 5.2 1.3 7.8 1.3s5.2-.4 7.8-1.3M12 9.9v5M12 14.9l-3.3 6.6M12 14.9l3.3 6.6"/></svg></button>`;
 const ACCESS_MENU = `<dialog class="access" id="access" aria-labelledby="access-h">
   <div class="access-head"><h2 id="access-h" tabindex="-1">إتاحة الوصول</h2><button class="access-x" type="button" data-access-close aria-label="إغلاق"><i aria-hidden="true"></i></button></div>
   <p>لائم الموقع لراحتك. تُحفظ اختياراتك على هذا الجهاز فقط.</p>
   ${choice('text', 'حجم النص', TEXT)}
   ${choice('colors', 'الألوان', COLORS)}
-  <div class="access-more" role="group" aria-label="ملاءمات أخرى">${SWITCHES.map(([name, label]) => `<label class="access-${name}"><span>${label}</span><input type="checkbox" role="switch" name="${name}"></label>`).join('')}</div>
+  <div class="access-more" role="group" aria-label="ملاءمات أخرى">${SWITCHES.map(([name, label]) => `<label class="access-${name}"><span aria-hidden="true">${label}</span><input type="checkbox" role="switch" name="${name}" aria-label="${label}"></label>`).join('')}</div>
   <p><a class="link" href="/accessibility.html">بيان إتاحة الوصول</a></p>
+  <p class="access-said" role="status"></p>
   <div class="access-foot"><button class="access-reset" type="button">إعادة الضبط</button><button class="btn btn-small" type="button" data-access-close>تم</button></div>
 </dialog>`;
 
@@ -73,7 +75,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <script type="application/ld+json">${JSON.stringify(jsonLd(page)).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="page-${page.id}">
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<a class="skip" href="#start">انتقل إلى المحتوى</a>
 ${ACCESS_BUTTON}
 <header class="top">
   <div class="wrap top-in">
@@ -85,7 +87,7 @@ ${ACCESS_BUTTON}
     <a class="btn btn-small top-get" href="/download.html" data-store-link>حمّل التطبيق</a>
   </div>
 </header>
-<main id="main">
+<main>
 ${page.body}
 </main>
 <footer class="foot">
