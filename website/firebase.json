@@ -9,6 +9,7 @@
       { "source": "/contact", "destination": "/contact.html", "type": 301 },
       { "source": "/support", "destination": "/contact.html", "type": 301 },
       { "source": "/download", "destination": "/download.html", "type": 301 },
+      { "source": "/accessibility", "destination": "/accessibility.html", "type": 301 },
       { "source": "/admin{,/**}", "destination": "https://taif-app-f0cbb.web.app/", "type": 302 }
     ],
     "headers": [
@@ -23,7 +24,7 @@
           { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
         ]
       },
-      { "source": "/@(site.css|site.js)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+      { "source": "/@(site.css|boot.js|site.js)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
       { "source": "/fonts/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
       { "source": "/@(img|badges)/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
     ]

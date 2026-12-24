@@ -1,0 +1,32 @@
+We want everybody to be able to use this website on their own, people with disabilities included. Here you can read what we adapted, what is not complete yet, and how to tell us about a problem. The website itself is in Arabic.
+
+1. What we adapted
+• Every page, button and menu works with the keyboard alone, and the place you have reached is always marked.
+• Every page begins with a link that takes you straight to the content.
+• Headings are in order, buttons and links have names, and pictures have a written description, so that a screen reader can read them out.
+• Text stands out clearly enough from its background.
+• Text can be enlarged to 200% and everything stays readable and usable, on a phone as well.
+• If your device is set to reduce motion, nothing on the website moves by itself.
+
+2. The accessibility menu
+The button with the drawing of a person, at the bottom left of the screen, opens a menu in which you adapt the website for yourself:
+• Text size, up to double
+• Colours: high contrast, shades of grey, or inverted
+• Highlighted links and headings
+• A clearer font and more space in the text
+• Motion stopped, a large pointer, and pictures hidden
+Your choices apply to every page of the website until you reset them or your browser deletes them. They are kept on your device only, and nothing of them reaches us.
+
+3. The standard we worked by
+We worked by Israeli Standard 5568 at level AA, which is based on the international WCAG guidelines. We checked the website ourselves: every page with an automatic checking tool, with the keyboard alone, and with text enlarged to double, at the sizes of a phone, a tablet and a computer.
+
+4. What is not complete yet
+• We have not yet tried the website with a real screen reader, or with users who have a disability.
+• The pictures of the app's screens have a short description only. What matters in them is written beside them.
+• App Store, Google Play, WhatsApp and Instagram are run by other companies, and we cannot adapt them.
+• This statement is about the website, not about the phone app.
+
+5. Did you run into a problem, or do you need an adaptation?
+Tell us, so that we can fix it: which page you were on, what you tried to do, and on which device. And if you need something from the website now, we will give it to you by phone or in writing.
+• Phone and WhatsApp: +972526665631
+• Email: obayda.inc@gmail.com

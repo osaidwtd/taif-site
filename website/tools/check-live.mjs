@@ -7,10 +7,11 @@ const ok = (name, pass, info = '') => { if (!pass) bad++; console.log(`${pass ? 
 const get = (path, o = {}) => fetch(base + path, { redirect: 'manual', signal: AbortSignal.timeout(20000), ...o });
 
 await Promise.all([
-  ...[['/', 'هدايا تحمل كلماتك'], ['/download.html', 'حمّل تطبيق طَيف'], ['/contact.html', 'تواصل معنا'], ['/privacy.html', 'سياسة الخصوصية'], ['/terms.html', 'الشروط والأحكام']].map(async ([p, words]) => {
+  ...[['/', 'هدايا تحمل كلماتك'], ['/download.html', 'حمّل تطبيق طَيف'], ['/contact.html', 'تواصل معنا'], ['/privacy.html', 'سياسة الخصوصية'], ['/terms.html', 'الشروط والأحكام'], ['/accessibility.html', 'بيان إتاحة الوصول']].map(async ([p, words]) => {
     const r = await get(p); const h = await r.text();
     ok(`${p} answers 200 with its own content`, r.status === 200 && h.includes(words), String(r.status));
     ok(`${p} links to owtdfly.com and has the app button`, h.includes('href="https://owtdfly.com"') && h.includes('data-store-link'));
+    ok(`${p} has the accessibility menu and its statement`, h.includes('class="access-btn"') && h.includes('id="access"') && h.includes('href="/accessibility.html"'));
     if (p === '/') {
       ok('policy headers', /default-src 'none'/.test(r.headers.get('content-security-policy') || '') && r.headers.get('x-content-type-options') === 'nosniff');
       ok('forced HTTPS (HSTS)', !!r.headers.get('strict-transport-security'));
@@ -20,7 +21,7 @@ await Promise.all([
     }
   }),
   ...['/robots.txt', '/sitemap.xml', '/favicon.ico', '/og.jpg'].map(async (p) => ok(p, (await get(p)).status === 200)),
-  ...[['/privacy', '/privacy.html'], ['/terms', '/terms.html'], ['/contact', '/contact.html'], ['/support', '/contact.html'], ['/download', '/download.html']].map(async ([p, to]) => { const r = await get(p); ok(`${p} forwards to ${to}`, r.status === 301 && (r.headers.get('location') || '').endsWith(to)); }),
+  ...[['/privacy', '/privacy.html'], ['/terms', '/terms.html'], ['/contact', '/contact.html'], ['/support', '/contact.html'], ['/download', '/download.html'], ['/accessibility', '/accessibility.html']].map(async ([p, to]) => { const r = await get(p); ok(`${p} forwards to ${to}`, r.status === 301 && (r.headers.get('location') || '').endsWith(to)); }),
   ...(panel
     ? [
         (async () => { const r = await get('/admin'); ok('/admin leads to /admin/', r.status === 301 && /^(https?:\/\/[^/]+)?\/admin\/$/.test(r.headers.get('location') || ''), `${r.status} ${r.headers.get('location')}`); })(),

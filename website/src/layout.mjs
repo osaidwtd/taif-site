@@ -13,6 +13,23 @@ export const phone = (name, alt, opts = {}) =>
 
 const NAV = [['/#gifts', 'الهدايا'], ['/#custom', 'تصميم خاص'], ['/#app', 'التطبيق'], ['/contact.html', 'تواصل معنا']];
 
+// The accessibility menu. boot.js keeps the choices, site.css says what each one does.
+const TEXT = [['', 'عادي'], ['lg', 'كبير'], ['xl', 'كبير جدًا'], ['xxl', 'مضاعف']];
+const COLORS = [['', 'عادية'], ['contrast', 'تباين عالٍ'], ['gray', 'رمادية'], ['invert', 'معكوسة']];
+const SWITCHES = [['links', 'إبراز الروابط'], ['headings', 'إبراز العناوين'], ['font', 'خط أوضح'], ['spacing', 'تباعد أكبر للنص'], ['motion', 'إيقاف الحركة'], ['cursor', 'مؤشّر كبير'], ['images', 'إخفاء الصور']];
+const choice = (name, legend, options) => `<fieldset class="access-one"><legend>${legend}</legend><div>${options.map(([value, label]) => `<label><input type="radio" name="${name}" value="${value}"${value ? '' : ' checked'}><span>${label}</span></label>`).join('')}</div></fieldset>`;
+
+const ACCESS_BUTTON = `<button class="access-btn" type="button" aria-haspopup="dialog" aria-label="إتاحة الوصول" title="إتاحة الوصول"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2.1"/><path d="M4.2 8.6c2.6.9 5.2 1.3 7.8 1.3s5.2-.4 7.8-1.3M12 9.9v5M12 14.9l-3.3 6.6M12 14.9l3.3 6.6"/></svg></button>`;
+const ACCESS_MENU = `<dialog class="access" id="access" aria-labelledby="access-h">
+  <div class="access-head"><h2 id="access-h" tabindex="-1">إتاحة الوصول</h2><button class="access-x" type="button" data-access-close aria-label="إغلاق"><i aria-hidden="true"></i></button></div>
+  <p>لائم الموقع لراحتك. تُحفظ اختياراتك على هذا الجهاز فقط.</p>
+  ${choice('text', 'حجم النص', TEXT)}
+  ${choice('colors', 'الألوان', COLORS)}
+  <div class="access-more" role="group" aria-label="ملاءمات أخرى">${SWITCHES.map(([name, label]) => `<label class="access-${name}"><span>${label}</span><input type="checkbox" role="switch" name="${name}"></label>`).join('')}</div>
+  <p><a class="link" href="/accessibility.html">بيان إتاحة الوصول</a></p>
+  <div class="access-foot"><button class="access-reset" type="button">إعادة الضبط</button><button class="btn btn-small" type="button" data-access-close>تم</button></div>
+</dialog>`;
+
 const jsonLd = (page) => ({
   '@context': 'https://schema.org',
   '@graph': [
@@ -50,12 +67,14 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/tajawal-regular.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/boot.js?v=${v['boot.js']}"></script>
 <link rel="stylesheet" href="/site.css?v=${v['site.css']}">
 <script src="/site.js?v=${v['site.js']}" defer></script>
 <script type="application/ld+json">${JSON.stringify(jsonLd(page)).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="page-${page.id}">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
+${ACCESS_BUTTON}
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="/" aria-label="طَيف، الصفحة الرئيسية"><img src="/img/word-teal.webp" width="480" height="338" alt="طَيف"></a>
@@ -77,7 +96,7 @@ ${page.body}
     </div>
     <nav aria-label="الموقع"><h2>الموقع</h2><a href="/#gifts">الهدايا</a><a href="/#custom">تصميم خاص</a><a href="/download.html">تحميل التطبيق</a></nav>
     <nav aria-label="التواصل"><h2>التواصل</h2><a href="${CONTACT.whatsapp}" target="_blank" rel="noopener">واتساب</a><a href="${CONTACT.instagram}" target="_blank" rel="noopener">إنستغرام</a><a href="/contact.html">كل طرق التواصل</a></nav>
-    <nav aria-label="قانوني"><h2>قانوني</h2><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a></nav>
+    <nav aria-label="قانوني"><h2>قانوني</h2><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/accessibility.html">إتاحة الوصول</a></nav>
   </div>
   <div class="wrap foot-end"><p>© 2026 طَيف</p><p>تطوير <a href="${DEVELOPER}" target="_blank" rel="noopener" dir="ltr">owtd fly</a></p></div>
 </footer>
@@ -86,6 +105,7 @@ ${page.body}
   <p><strong>تطبيق طَيف</strong><span>مجاني</span></p>
   <a class="btn btn-small" href="/download.html" data-store-link data-store-label>حمّل</a>
 </aside>
+${ACCESS_MENU}
 </body>
 </html>
 `;

@@ -17,7 +17,7 @@ cpSync(join(root, 'static'), dist, { recursive: true, filter: (p) => !p.endsWith
 if (existsSync(join(root, 'admin-panel'))) cpSync(join(root, 'admin-panel'), join(dist, 'admin'), { recursive: true });
 
 const version = {};
-for (const file of ['site.css', 'site.js']) {
+for (const file of ['site.css', 'boot.js', 'site.js']) {
   const body = readFileSync(join(root, 'src', file));
   version[file] = createHash('sha256').update(body).digest('hex').slice(0, 10);
   writeFileSync(join(dist, file), body);
