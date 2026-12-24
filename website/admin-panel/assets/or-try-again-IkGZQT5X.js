@@ -1,1 +1,0 @@
-import{j as r}from"./react-BvGLK8_i.js";import{b as n,c as a}from"./hooks-31fXZVc4.js";import{U as e}from"./index-NafqVZOF.js";function x({title:o="تعذر تحميل بيانات هذه الصفحة",children:t}){const s=n();return r.jsxs(r.Fragment,{children:[s?r.jsx(e,{title:o,onRetry:a,busy:s==="asked"}):null,r.jsx("div",{hidden:!!s,children:t})]})}export{x as O};
