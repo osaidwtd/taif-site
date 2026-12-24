@@ -56,7 +56,12 @@
     if (e) scrollBy({ top: e.getBoundingClientRect().top - was, behavior: 'instant' });
   };
   dialog.addEventListener('change', (e) => inPlace(() => access.save({ [e.target.name]: e.target.type === 'radio' ? e.target.value || undefined : e.target.checked || undefined })));
-  dialog.querySelector('.access-reset').addEventListener('click', () => inPlace(() => { access.save(null); sync(); }));
+  const said = dialog.querySelector('.access-said'); // a screen reader says it: the switches that go back are not in its sight
+  dialog.querySelector('.access-reset').addEventListener('click', () => {
+    inPlace(() => { access.save(null); sync(); });
+    said.textContent = '';
+    setTimeout(() => { said.textContent = 'تمت إعادة الضبط'; }, 100); // empty first, so that a second time is said as well
+  });
   const again = () => { access.load(); sync(); };
   addEventListener('storage', (e) => { if (e.key === access.KEY || e.key === null) again(); }); // changed in another tab
   addEventListener('pageshow', (e) => { if (e.persisted) again(); }); // or on the page this one is come back from

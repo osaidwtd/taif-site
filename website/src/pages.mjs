@@ -33,7 +33,7 @@ const home = `
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <h1>هدايا تحمل <span class="traced">كلماتك<svg viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M217 9C176 3 126 2 84 6 54 9 26 13 3 19"/></svg></span></h1>
+      <h1 id="start">هدايا تحمل <span class="traced">كلماتك<svg viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M217 9C176 3 126 2 84 6 54 9 26 13 3 19"/></svg></span></h1>
       <p class="lead">أكواب ودفاتر وحقائب مطبوعة برسومات وخط عربي، أو قطعة بتصميم خاص نصنعها من صورتك أو فكرتك. تصفّحها واطلبها من تطبيق طَيف.</p>
       ${badges('hero')}
       <p class="note">التطبيق مجاني، وتتصفّحه بدون تسجيل. <a href="/contact.html#ios">لا يظهر لك في App Store؟</a></p>
@@ -58,7 +58,7 @@ const home = `
       </div>
     </div>
     <div class="say-stage">
-      ${PHRASES.map(([id, widths, size, , kind, alt], i) => `<div class="say-card${i ? '' : ' on'}" role="tabpanel" tabindex="0" id="p-${id}" aria-labelledby="t-${id}">${img(id, widths, size, alt, { sizes: '(max-width: 900px) 92vw, 560px' })}<span class="tag">${kind}</span></div>`).join('\n      ')}
+      ${PHRASES.map(([id, widths, size, , kind, alt], i) => `<div class="say-card${i ? '' : ' on'}" role="tabpanel" id="p-${id}" aria-labelledby="t-${id}">${img(id, widths, size, alt, { sizes: '(max-width: 900px) 92vw, 560px' })}<span class="tag">${kind}</span></div>`).join('\n      ')}
     </div>
   </div></div>
 </section>
@@ -148,7 +148,7 @@ const download = `
 <section class="get">
   <div class="wrap get-in">
     <div>
-      <h1>حمّل تطبيق طَيف</h1>
+      <h1 id="start">حمّل تطبيق طَيف</h1>
       <p class="lead">التطبيق مجاني على آيفون وأندرويد. تصفّح القطع فورًا، وسجّل برقم هاتفك عندما تريد أن تطلب.</p>
       ${badges('download')}
       ${qr()}
@@ -180,7 +180,7 @@ const FAQ = [
 const contact = `
 <section class="contact">
   <div class="wrap">
-    <h1>تواصل معنا</h1>
+    <h1 id="start">تواصل معنا</h1>
     <p class="lead">للسؤال عن قطعة أو طلب أو تصميم خاص.</p>
     <ul class="ways">
       <li><a href="${CONTACT.whatsapp}" target="_blank" rel="noopener"><span>واتساب</span><strong dir="ltr">${CONTACT.phoneText}</strong></a></li>
@@ -235,7 +235,7 @@ const LANGUAGES = {
 const legal = (name, titles) => `
 <article class="legal">
   <div class="wrap legal-in">
-    <div class="lang" role="group" aria-label="اللغة">${Object.keys(titles).map((l, i) => `<button type="button" data-lang="${l}" aria-pressed="${!i}"${LANGUAGES[l].on}>${LANGUAGES[l].name}</button>`).join('')}</div>
+    <div class="lang" id="start" role="group" aria-label="اللغة">${Object.keys(titles).map((l, i) => `<button type="button" data-lang="${l}" aria-pressed="${!i}"${LANGUAGES[l].on}>${LANGUAGES[l].name}</button>`).join('')}</div>
     ${Object.entries(titles).map(([l, title]) => `<section id="${l}" data-doc="${l}"${LANGUAGES[l].on}${LANGUAGES[l].dir || ''}><h1>${title}</h1><p class="note">${LANGUAGES[l].updated}: ${LEGAL_UPDATED[name][l]}</p>${legalHtml(legalText(name, l))}</section>`).join('\n    ')}
     <div class="legal-get"><p>تطبيق طَيف مجاني على آيفون وأندرويد.</p>${badges('legal')}</div>
   </div>
@@ -244,7 +244,7 @@ const legal = (name, titles) => `
 const notFound = `
 <section class="lost">
   <div class="wrap">
-    <h1>هذه الصفحة غير موجودة</h1>
+    <h1 id="start">هذه الصفحة غير موجودة</h1>
     <p class="lead">ربما تغيّر الرابط. يمكنك العودة إلى الصفحة الرئيسية أو تحميل التطبيق.</p>
     ${badges('lost')}
     <p><a class="link" href="/">الصفحة الرئيسية</a></p>
