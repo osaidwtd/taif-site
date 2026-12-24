@@ -137,7 +137,7 @@ test('the accessibility menu stands on every page, and what was chosen is there 
     assert.deepEqual([...menu.matchAll(/<input type="checkbox" role="switch" name="(\w+)"/g)].map((m) => m[1]), known.switches, f);
     assert.ok(h.slice(h.indexOf('<footer')).includes('href="/accessibility.html"'), `${f}: the statement in the footer`);
   }
-  // no choice without an effect
+  // no choice without a rule; that each one does what it says is measured in tools/check-access.mjs
   for (const v of known.text) assert.ok(css.includes(`[data-text="${v}"] {`), v);
   for (const v of known.colors) assert.ok(css.includes(`[data-colors="${v}"]`), v);
   for (const v of known.switches) assert.ok(css.includes(`[data-access~="${v}"]`), v);
@@ -145,8 +145,11 @@ test('the accessibility menu stands on every page, and what was chosen is there 
 
 test('the accessibility statement says in three languages by which standard, when it was checked, and whom to tell', () => {
   const page = pages['accessibility.html'];
-  for (const lang of ['ar', 'he', 'en']) {
-    const doc = page.match(new RegExp(`<section id="${lang}"[\\s\\S]*?</section>`))[0];
+  const docs = Object.fromEntries(['ar', 'he', 'en'].map((lang) => [lang, page.match(new RegExp(`<section id="${lang}"[\\s\\S]*?</section>`))[0]]));
+  const lines = (doc) => doc.match(/<(li|p|h2)\b/g).join(' ');
+  for (const [lang, doc] of Object.entries(docs)) {
+    assert.equal(lines(doc), lines(docs.ar), `${lang}: what stands in one language stands in all`);
+    assert.doesNotMatch(doc, /AAA/, `${lang}: level AA, not more`);
     for (const needed of ['5568', 'AA', '200%', LEGAL_UPDATED.accessibility[lang], CONTACT.phone, `href="tel:${CONTACT.phone}"`, `href="mailto:${CONTACT.email}"`]) assert.ok(doc.includes(needed), `${lang}: ${needed}`);
     assert.equal(doc.match(/<h2/g).length, 5, lang);
     assert.match(doc, lang === 'en' ? /lang="en"[^>]*dir="ltr"/ : new RegExp(lang === 'he' ? 'lang="he"' : 'id="ar"'), lang);

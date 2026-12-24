@@ -43,6 +43,7 @@ Owner, 2026-12-24: the same as at Top Nursing Academy, for the law. The Israeli 
 
 - **Never deploy without `:taif-made`.** The default Hosting site of this project is the old address of the shop's admin panel.
 - The branch `live` is what stands on the domain. Work on another branch, have it reviewed, then bring it there: `git push origin HEAD:live`, and `npm run deploy`. When Git refuses the push, `live` has something your branch has not: merge it first, or the deploy would take it off the domain. `main` stays with the old pages.
+- The way back is forward: `git revert` what went wrong, push it to `live`, deploy. In a hurry: Firebase console, Hosting, `taif-made`, release history, "Roll back"; then the revert, or the next deploy brings the fault back.
 - `/`, `/privacy.html`, `/terms.html` and `/contact.html` are built into the released app. They must keep answering 200.
 - `/admin` is for the staff. No page links to it, and search engines are told to leave it out.
   - Without a folder `admin-panel/` here it forwards to `taif-app-f0cbb.web.app` (302, so browsers do not remember it).

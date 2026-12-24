@@ -375,6 +375,7 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 /* In px: larger text must not make it cover more of the page. On phones and tablets a slim tab at the edge, above the download bar, so that it hardly lies on anything. */
 .js .access-btn { position: fixed; z-index: 35; inset-inline-end: 0; bottom: calc(108px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 34px; height: 54px; padding: 0; border: 0; border-start-start-radius: 17px; border-end-start-radius: 17px; background: var(--head); color: #fff; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .8), 0 10px 24px -8px rgb(31 79 71 / .6); transition: background .25s; }
 .js[data-text="lg"] .access-btn { bottom: calc(136px + env(safe-area-inset-bottom)); } /* the bar is higher then */
+@media (orientation: landscape) and (max-height: 500px) { .js .access-btn.access-btn.access-btn { bottom: calc(16px + env(safe-area-inset-bottom)); } } /* no download bar here; and off the camera of an iPhone held sideways */
 .access-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .access-btn circle { fill: currentColor; stroke: none; }
 .access-btn:hover { background: var(--teal-deep); }
@@ -384,7 +385,7 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
   html:not([data-text="xl"], [data-text="xxl"]) .access-one > div { grid-template-columns: repeat(4, 1fr); }
 }
 
-.access { position: fixed; inset: auto; inset-inline-end: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; width: min(27rem, 100vw - 24px); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); margin: 0; padding: 1.35rem 1.5rem 0; overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: 26px; background: var(--card); color: var(--ink); font-size: 1.0625rem; line-height: 1.6; box-shadow: 0 0 0 1px rgb(31 79 71 / .08), var(--float); }
+.access { position: fixed; inset: auto; inset-inline-end: calc(12px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; width: min(27rem, 100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)); max-width: none; max-height: calc(100vh - 24px - env(safe-area-inset-bottom)); max-height: calc(100dvh - 24px - env(safe-area-inset-bottom)); scroll-padding-block: 1.35rem 5.5rem; margin: 0; padding: 1.35rem 1.5rem 0; overflow: hidden auto; overscroll-behavior: contain; border: 0; border-radius: 26px; background: var(--card); color: var(--ink); font-size: 1.0625rem; line-height: 1.6; box-shadow: 0 0 0 1px rgb(31 79 71 / .08), var(--float); }
 .access:not([open]) { display: none; }
 .access::backdrop { background: rgb(31 79 71 / .22); }
 .access > * + * { margin-top: 1rem; }
@@ -423,10 +424,11 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 [data-text="xxl"] { font-size: 200%; }
 /* Very large letters need the room: margins stay small, words may break into lines, and on small screens what stood side by side stands one below the other. */
 :is([data-text="xl"], [data-text="xxl"]) { --gut: clamp(16px, 3.4vw, 48px); --pad: clamp(18px, 3.4vw, 48px); scroll-padding-top: 0; }
-:is([data-text="xl"], [data-text="xxl"]) .top { position: relative; }
+:is([data-text="xl"], [data-text="xxl"]) .top { position: relative; z-index: 30; }
 :is([data-text="xl"], [data-text="xxl"]) .top-in { flex-wrap: wrap; padding-block: .4rem; }
 [data-text] .btn { line-height: 1.4; }
 :is([data-text="xl"], [data-text="xxl"]) :is(.badges, .qr, .foot-end) { flex-wrap: wrap; }
+:is([data-text="xl"], [data-text="xxl"]) .access { scroll-padding-bottom: 1.35rem; }
 :is([data-text="xl"], [data-text="xxl"]) .access-foot { position: static; } /* the choices need the height */
 :is([data-text="xl"], [data-text="xxl"]) .getbar { display: none; } /* it would hide a quarter of a phone; the same button stands in the header */
 :is([data-text="xl"], [data-text="xxl"]) :is(.hero, .get, .lost) { margin-top: 0; padding-top: 0; }
@@ -464,9 +466,10 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 [data-access~="spacing"] :is(h1, h2, h3) { line-height: 1.6; }
 [data-access~="spacing"] :is(:lang(en), :lang(he)) { letter-spacing: .12em; }
 [data-access~="links"] a:not(.badge) { text-decoration: underline 2px; text-underline-offset: .25em; font-weight: 700; }
-[data-access~="links"] :is(main, .foot) a:not(.badge, .btn, .ways a) { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
-[data-access~="links"] .badge { outline: 3px solid var(--gold); outline-offset: 3px; }
-[data-access~="headings"] :is(h1, h2, h3) { outline: 2px dashed var(--teal-deep); outline-offset: .2em; border-radius: 4px; }
+[data-access~="links"] :is(main, .foot) a:not(.badge, .btn, .ways a, :focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+[data-access~="links"] .badge:not(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+[data-colors="contrast"][data-access~="links"] :is(main, .foot) a:not(.btn, .ways a, :focus-visible) { outline-color: #fff; }
+[data-access~="headings"] :is(h1, h2, h3) { margin-bottom: .5em; outline: 2px dashed var(--teal-deep); outline-offset: .2em; border-radius: 4px; }
 [data-access~="headings"] .finale h2 { outline-color: currentColor; }
 [data-access~="motion"], [data-access~="motion"] *, [data-access~="motion"] *::before, [data-access~="motion"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 [data-access~="cursor"], [data-access~="cursor"] * { cursor: url(/img/pointer-1x.png) 5 3, auto !important; cursor: image-set(url(/img/pointer-1x.png) 1x, url(/img/pointer-2x.png) 2x) 5 3, auto !important; }
@@ -482,7 +485,7 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
 
 [data-colors="gray"], [data-colors="gray"] .access { filter: grayscale(1); }
 [data-colors="invert"], [data-colors="invert"] .access { filter: invert(1) hue-rotate(180deg); }
-[data-colors="invert"] :is(.stage > img, .say-stage img, .mosaic img, .prints img, .phone img, .badge img, .getbar img) { filter: invert(1) hue-rotate(180deg); } /* photos stay as they are */
+[data-colors="invert"] :is(.stage > img, .say-stage img, .mosaic img, .prints img, .phone img, .badge img, .getbar img, .qr img) { filter: invert(1) hue-rotate(180deg); } /* photos stay as they are */
 
 [data-colors="contrast"] { color-scheme: dark; --cream: #000; --card: #000; --ink: #fff; --head: #fff; --soft: #fff; --line: #fff; --mist: #262626; --glow: #000; --teal: #ffe45c; --teal-deep: #ffe45c; --teal-ink: #ffe45c; --gold: #ffe45c; --fill: #ffe45c; --lift: 0 0 0 2px #fff; --float: 0 0 0 2px #fff; }
 [data-colors="contrast"] :is(.hero, .get, .lost)::before, [data-colors="contrast"] :is(.hero, .get, .lost, .finale-in)::after, [data-colors="contrast"] .finale-in::before { display: none; }
@@ -512,4 +515,11 @@ details p { padding-bottom: 1.35rem; max-width: 38em; color: var(--soft); }
   .access-one input:checked + span, .access-more input:checked { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
   .access-more input::before { forced-color-adjust: none; background: ButtonText; }
   .access-more input:checked::before { background: HighlightText; }
+  .access-x i { forced-color-adjust: none; color: ButtonText; }
 }
+@media print { .js .access-btn { display: none; } }
+@media (min-width: 761px) and (max-width: 1279px) { .js:not([data-os]) .foot-end { padding-inline-end: 84px; } }
+@media (max-width: 480px) { .js[data-os] .foot { padding-bottom: calc(2rem + 40px); } }
+[data-access~="spacing"] .getbar p { line-height: 1.5; }
+@media (max-width: 440px) { [data-text="lg"] .getbar img { display: none; } [data-text="lg"] .getbar :is(p, .btn) { white-space: nowrap; } [data-text="lg"] .getbar p { padding-inline-start: .5rem; } [data-text="lg"] .getbar .btn { padding-inline: .8rem; font-size: 1rem; } }
+@media (max-width: 350px) { [data-text="lg"] .getbar p { display: none; } [data-text="lg"] .getbar .btn { flex: 1; } } /* room for one of the two */

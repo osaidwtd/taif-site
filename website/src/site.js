@@ -42,13 +42,21 @@
   const openAccess = () => { sync(); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); document.getElementById('access-h').focus(); };
   const closeAccess = () => { if (dialog.close) dialog.close(); else { dialog.removeAttribute('open'); opener.focus(); } };
   opener.addEventListener('click', openAccess);
+  dialog.addEventListener('close', () => opener.focus({ preventScroll: true })); // Safari does not do it after a press
   dialog.querySelectorAll('[data-access-close]').forEach((b) => b.addEventListener('click', closeAccess));
   dialog.addEventListener('click', (e) => { // beside the window
     const box = dialog.getBoundingClientRect();
     if (e.target === dialog && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) closeAccess();
   });
-  dialog.addEventListener('change', (e) => access.save({ [e.target.name]: e.target.type === 'radio' ? e.target.value || undefined : e.target.checked || undefined }));
-  dialog.querySelector('.access-reset').addEventListener('click', () => { access.save(null); sync(); });
+  // What stood at the top of the screen stays there, however much the page grows.
+  const inPlace = (work) => {
+    const e = scrollY > 8 && [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dd, summary, a), .foot a')].find((x) => x.getBoundingClientRect().bottom > 80 && x.getClientRects().length);
+    const was = e && e.getBoundingClientRect().top;
+    work();
+    if (e) scrollBy({ top: e.getBoundingClientRect().top - was, behavior: 'instant' });
+  };
+  dialog.addEventListener('change', (e) => inPlace(() => access.save({ [e.target.name]: e.target.type === 'radio' ? e.target.value || undefined : e.target.checked || undefined })));
+  dialog.querySelector('.access-reset').addEventListener('click', () => inPlace(() => { access.save(null); sync(); }));
   const again = () => { access.load(); sync(); };
   addEventListener('storage', (e) => { if (e.key === access.KEY || e.key === null) again(); }); // changed in another tab
   addEventListener('pageshow', (e) => { if (e.persisted) again(); }); // or on the page this one is come back from

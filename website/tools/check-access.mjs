@@ -2,8 +2,9 @@
 //   1. axe with the rules of WCAG 2.1 A and AA; for the gray and the inverted colours the contrast is worked out again from the changed colours,
 //      and where words stand on a photo or a gradient, it is measured on the picture of the page
 //   2. nothing wider than the screen, cut off or spilling over, from 320 to 1440 px, also with the text spacing of WCAG 1.4.12
-//   3. everything by keyboard: order, a focus that is seen, the menu itself
+//   3. everything by keyboard: order, a focus that is seen, also inside the menu
 //   4. what is chosen stays: next page, other tab, "back"; and nothing breaks without storage or without script
+//   5. every choice does what it says, and the button is always within reach
 // Needs playwright and axe-core, which the site itself does not use:  npm i --no-save playwright axe-core
 // or TOOLS=/a/folder/with/both/  (a folder that holds node_modules). A copy to check:  npx firebase serve --only hosting
 import { createRequire } from 'node:module';
@@ -40,6 +41,7 @@ const say = (choice) => Object.entries(choice).map(([k, v]) => (v === true ? k :
 
 // Words on photos and gradients: axe leaves them open. The page is photographed without its words, and each word's colour is held against what is behind it.
 async function measured(p, open, change) {
+  await p.waitForFunction(() => document.getAnimations().every((x) => x.playState !== 'running'), null, { timeout: 3000 }).catch(() => {}); // the download bar slides in
   await p.evaluate(() => { for (const e of document.querySelectorAll('body *')) { e.dataset.ink = getComputedStyle(e).color; if (e.matches('h1 svg')) e.style.setProperty('visibility', 'hidden'); } }); // the line under a word is not behind it
   await p.evaluate(() => { for (const e of document.querySelectorAll('body *')) e.style.setProperty('color', 'transparent', 'important'); });
   const look = (list) => p.evaluate((list) => list.map(({ at, need }) => { const e = document.querySelector(at), range = document.createRange(); range.selectNodeContents(e);
@@ -70,7 +72,8 @@ async function measured(p, open, change) {
 }
 
 async function axe(browser, engine) {
-  for (const choice of CHOICES) for (const page of PAGES) for (const [size, options] of [['computer', {}], ['phone', { ...PHONE, viewport: { width: 390, height: 844 } }]]) {
+  for (const choice of CHOICES) for (const page of PAGES) for (const [size, options] of [['computer', {}], ['tablet', { ...PHONE, viewport: { width: 820, height: 1180 } }], ['phone', { ...PHONE, viewport: { width: 390, height: 844 } }]]) {
+    if (size === 'tablet' && !['as it is', 'contrast', 'xxl'].includes(say(choice))) continue;
     const name = `axe  ${engine}  ${say(choice)}  /${page}  ${size}`; if (!ONLY.test(name)) continue;
     const p = await visit(browser, choice, page, options); let extra = null;
     for (const part of ['page', 'menu']) {
@@ -127,16 +130,16 @@ async function fit(browser, engine) {
 
 async function keys(browser, engine) {
   const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab'; // Safari's Tab leaves links out unless it is told otherwise
-  for (const choice of [{}, { colors: 'contrast' }, { colors: 'invert' }, { text: 'xxl' }]) for (const page of PAGES.filter((x) => !x.includes('#'))) for (const width of [1280, 390]) {
+  for (const choice of [{}, { colors: 'contrast' }, { colors: 'invert' }, { text: 'xxl' }, { links: true, headings: true }, { links: true, colors: 'contrast' }]) for (const page of PAGES.filter((x) => !x.includes('#'))) for (const width of [1280, 820, 390]) {
     const name = `keys  ${engine}  ${say(choice)}  /${page}  ${width}`; if (!ONLY.test(name)) continue;
     const p = await visit(browser, choice, page, { viewport: { width, height: 844 } }); const faults = [];
-    const wanted = await p.evaluate(() => [...document.querySelectorAll('a[href], button, summary, input, [tabindex="0"]')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('dialog') && e.tabIndex >= 0).map((e, i) => { e.dataset.n = i; return `${e.tagName} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30)}`; }));
+    const wanted = await p.evaluate(() => [...document.querySelectorAll('a[href], button, summary, input, [tabindex="0"]')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('dialog') && e.tabIndex >= 0).map((e, i) => { const s = getComputedStyle(e); e.dataset.n = i; e.dataset.before = `${s.outline} ${s.outlineOffset}`; return `${e.tagName} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30)}`; }));
     const seen = [];
     for (let i = 0; i < wanted.length + 3; i++) {
       await p.keyboard.press(tab);
       const at = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e), b = e.getBoundingClientRect();
         const cover = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, b.left + b.width / 2)), Math.min(innerHeight - 2, Math.max(1, b.top + Math.min(b.height / 2, innerHeight / 2))));
-        return { n: +e.dataset.n, ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, inside: b.bottom > 0 && b.top < innerHeight, free: !cover || e.contains(cover) || cover.contains(e), what: `${e.tagName} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30)}` }; });
+        return { n: +e.dataset.n, ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 && `${s.outline} ${s.outlineOffset}` !== e.dataset.before, inside: b.bottom > 0 && b.top < innerHeight, free: !cover || e.contains(cover) || cover.contains(e), what: `${e.tagName} ${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30)}` }; });
       if (!at) break;
       if (seen.includes(at.n)) break; seen.push(at.n);
       if (!at.ring) faults.push(`no ring: ${at.what}`); if (!at.inside) faults.push(`not in sight: ${at.what}`); if (!at.free) faults.push(`covered: ${at.what}`);
@@ -145,6 +148,70 @@ async function keys(browser, engine) {
     if (seen.some((n, i) => i && n < seen[i - 1])) faults.push(`order: ${seen.join(' ')}`);
     ok(`${name}  ${seen.length} stops`, faults); await p.context().close();
   }
+  // Inside the menu, in windows as they are: nothing that has the focus lies behind its foot or out of sight.
+  for (const text of ['', 'xxl']) for (const [width, height] of [[1440, 900], [1366, 640], [1280, 720], [1024, 600], [820, 1180], [390, 844], [390, 664], [844, 390], [320, 568]]) {
+    const name = `keys  ${engine}  in the menu ${text}  ${width}x${height}`; if (!ONLY.test(name)) continue;
+    const p = await visit(browser, { text }, '', { viewport: { width, height } }); const faults = []; let stops = 0;
+    await p.focus('.access-btn'); await p.keyboard.press('Enter');
+    for (let i = 0; i < 14; i++) {
+      await p.keyboard.press(tab); await p.waitForTimeout(30);
+      const at = await p.evaluate(() => { const e = document.activeElement; if (!e.closest('#access')) return null; const face = e.matches('[type=radio]') ? e.nextElementSibling : e, b = face.getBoundingClientRect(), s = getComputedStyle(face);
+        const free = [.1, .5, .9].map((part) => document.elementFromPoint(b.left + b.width / 2, b.top + b.height * part)).every((x) => x && (x === e || face.contains(x) || x.contains(face)) && !(x.closest('.access-foot') && !e.closest('.access-foot')));
+        return { what: e.name || e.className || e.textContent.trim().slice(0, 20), free, inside: b.top >= 0 && b.bottom <= innerHeight, ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; });
+      if (!at) continue; stops++;
+      if (!at.inside || !at.free) faults.push(`hidden: ${at.what}`); if (!at.ring) faults.push(`no ring: ${at.what}`);
+    }
+    if (stops < 11) faults.push(`only ${stops} stops`);
+    ok(name, faults); await p.context().close();
+  }
+}
+
+/** What every choice says it does, and that the page without it does not do that anyway. */
+async function choices(browser, engine) {
+  const look = (p) => p.evaluate(() => { const of = (at, key) => getComputedStyle(document.querySelector(at))[key]; const all = (at, test) => { const list = [...document.querySelectorAll(at)].filter((e) => e.checkVisibility({ visibilityProperty: true })); return list.length > 0 && list.every((e) => test(getComputedStyle(e))); };
+    const photo = '.stage > img, .mosaic img, .prints img, .badge img, .qr img';
+    return { letters: parseFloat(of('main p', 'fontSize')), family: of('main p', 'fontFamily'), words: parseFloat(of('main p', 'wordSpacing')) || 0, line: parseFloat(of('main p', 'lineHeight')) / parseFloat(of('main p', 'fontSize')),
+      moving: document.getAnimations().filter((a) => a.playState === 'running').length, cursor: of('main a', 'cursor') + of('main p', 'cursor'),
+      links: all('main a:not(.btn), .foot a', (s) => s.textDecorationLine.includes('underline') && s.outlineStyle === 'solid' && parseFloat(s.outlineWidth) >= 2) && all('main a.btn', (s) => s.textDecorationLine.includes('underline')), headings: all('main :is(h1, h2, h3)', (s) => s.outlineStyle === 'dashed' && parseFloat(s.outlineWidth) >= 2),
+      photos: [...document.querySelectorAll('main img')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.badge, .qr') && !/mark-/.test(e.src)).length, // the name of the shop in its own handwriting stays
+      page: of('html', 'filter'), photo: [...document.querySelectorAll(photo)].map((e) => getComputedStyle(e).filter), ground: of('body', 'backgroundColor'), ink: of('main p', 'color') }; });
+  const at = async (choice) => { const p = await visit(browser, choice, '', { reducedMotion: 'no-preference' }); await p.waitForTimeout(400); const all = await look(p); all.faults = p.faults; await p.context().close(); return all; };
+  if (!ONLY.test(`choices  ${engine}`)) return;
+  const was = await at({}); const close = (a, b) => Math.abs(a - b) < .03;
+  const DOES = [
+    [{ text: 'lg' }, (x) => x.letters > was.letters * 1.1], [{ text: 'xl' }, (x) => x.letters > was.letters * 1.25], [{ text: 'xxl' }, (x) => x.letters >= was.letters * 1.55],
+    [{ colors: 'contrast' }, (x) => x.ground === 'rgb(0, 0, 0)' && x.ink === 'rgb(255, 255, 255)'], [{ colors: 'gray' }, (x) => x.page === 'grayscale(1)'],
+    [{ colors: 'invert' }, (x) => x.page.startsWith('invert(1)') && x.photo.length > 4 && x.photo.every((f) => f === x.page)], // turned twice, photos and codes stay as they are
+    [{ links: true }, (x) => x.links], [{ headings: true }, (x) => x.headings], [{ font: true }, (x) => x.family !== was.family], [{ spacing: true }, (x) => x.words >= x.letters * .15 && x.line >= 1.5 && x.line > was.line],
+    [{ motion: true }, (x) => x.moving === 0], [{ cursor: true }, (x) => x.cursor.split('pointer-1x.png').length === 3], [{ images: true }, (x) => x.photos === 0]];
+  for (const [choice, does] of DOES) { const now = await at(choice); ok(`choices  ${engine}  ${say(choice)}`, [!does(now) && `does nothing, or not that: ${JSON.stringify(now)}`, does(was) && 'the page is like that without it, so this check says nothing', ...now.faults]); }
+  // On a phone double is double, for the headings too.
+  const sizes = async (choice) => { const p = await visit(browser, choice, '', { ...PHONE, viewport: { width: 390, height: 844 } }); const all = await p.evaluate(() => ['main p', 'h1', 'h2', 'h3'].map((x) => parseFloat(getComputedStyle(document.querySelector(x)).fontSize))); await p.context().close(); return all; };
+  const [one, two] = [await sizes({}), await sizes({ text: 'xxl' })]; ok(`choices  ${engine}  double on a phone`, one.map((x, i) => !close(two[i] / x, 2) && `${x} px became ${two[i]}`));
+}
+
+/** The button can always be pressed, lies on nothing, and choosing does not lose the place. */
+async function reach(browser, engine) {
+  const run = async (name, choice, page, options, work) => { const full = `reach  ${engine}  ${name}`; if (!ONLY.test(full)) return; const p = await visit(browser, choice, page, options); ok(full, [...[await work(p)].flat(), ...p.faults]); await p.context().close(); };
+  for (const text of ['', 'xl', 'xxl']) for (const [width, height] of [[568, 320], [640, 360], [667, 375], [740, 360], [844, 390], [932, 430], [390, 844], [1280, 720]]) await run(`answers a press at the top, ${width}x${height} ${text}`, { text }, '', { ...(width < 1000 && PHONE), viewport: { width, height } }, (p) => p.evaluate(() => {
+    const b = document.querySelector('.access-btn').getBoundingClientRect(); const free = [[.5, .5], [.3, .15], [.3, .85], [.8, .5]].filter(([x, y]) => document.elementFromPoint(b.left + b.width * x, b.top + b.height * y)?.closest('.access-btn')).length; return free < 4 && `${free} of 4 points`; }));
+  for (const [width, height] of [[360, 740], [390, 844], [430, 932], [761, 1000], [820, 1180], [1024, 768], [1180, 820], [1280, 800], [1440, 900]]) for (const page of ['', 'contact.html']) await run(`covers no words at the end of /${page}, ${width}x${height}`, {}, page, { ...(width < 1000 && PHONE), viewport: { width, height } }, async (p) => {
+    await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })); await p.waitForTimeout(500);
+    return p.evaluate(() => { const b = document.querySelector('.access-btn').getBoundingClientRect(), out = []; const texts = document.createTreeWalker(document.querySelector('.foot'), NodeFilter.SHOW_TEXT);
+      for (let t; (t = texts.nextNode());) { if (!t.data.trim()) continue; const range = document.createRange(); range.selectNodeContents(t); for (const r of range.getClientRects()) if (r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom) out.push(`covers "${t.data.trim().slice(0, 30)}"`); } return out; }); });
+  for (const [width, height] of [[390, 844], [1280, 800]]) for (const press of ['input[value=xxl]', 'input[value=lg]', 'input[name=images]', 'input[name=spacing]']) await run(`the place stays, ${width}x${height} ${press}`, {}, '', { ...(width < 1000 && PHONE), viewport: { width, height } }, async (p) => {
+    const top = () => p.evaluate(() => { window.held ??= [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dd, summary, a)')].find((x) => x.getBoundingClientRect().bottom > 80 && x.getClientRects().length); return held.getBoundingClientRect().top; });
+    await p.evaluate(() => scrollTo({ top: document.body.scrollHeight * .45, behavior: 'instant' })); await p.waitForTimeout(300); const before = await top();
+    await p.evaluate((at) => { document.querySelector('.access-btn').click(); document.querySelector(at).click(); }, press); await p.waitForTimeout(400); const after = await top(); return Math.abs(after - before) > 3 && `moved from ${Math.round(before)} to ${Math.round(after)} px`; });
+  for (const how of ['.access-x', '.access-foot [data-access-close]', 'beside', 'Escape']) await run(`pressed, and closed with ${how}: the keyboard goes on from the button`, {}, 'contact.html', {}, async (p) => {
+    await p.evaluate(() => scrollTo({ top: 500, behavior: 'instant' })); await p.click('.access-btn');
+    if (how === 'beside') await p.mouse.click(1200, 60); else if (how === 'Escape') await p.keyboard.press('Escape'); else await p.click(how);
+    const s = await p.evaluate(() => ({ open: document.getElementById('access').open, focus: document.activeElement.className, y: scrollY })); return (s.open || s.focus !== 'access-btn' || Math.abs(s.y - 500) > 2) && JSON.stringify(s); });
+  await run('is not printed', {}, 'privacy.html', {}, async (p) => { await p.emulateMedia({ media: 'print' }); return (await p.isVisible('.access-btn')) && 'printed'; });
+  for (const colorScheme of engine === 'chromium' ? ['light', 'dark'] : []) await run(`the × is seen in the high contrast of Windows, ${colorScheme}`, {}, '', { forcedColors: 'active', colorScheme }, async (p) => {
+    await p.click('.access-btn'); const shot = (await p.locator('.access-x i').screenshot()).toString('base64'), q = await p.context().newPage(); // the colours by name say nothing: the picture is looked at
+    const dots = await q.evaluate(async (shot) => { const image = await createImageBitmap(new Blob([Uint8Array.from(atob(shot), (c) => c.charCodeAt(0))])); const pen = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d'); pen.drawImage(image, 0, 0); const d = pen.getImageData(0, 0, image.width, image.height).data; return [...Array(d.length / 4)].map((_, i) => [d[i * 4] / 255, d[i * 4 + 1] / 255, d[i * 4 + 2] / 255]); }, shot);
+    const ground = dots[Math.floor(Math.sqrt(dots.length) / 2)], seen = dots.filter((c) => ratio(c, ground) >= 3).length / dots.length; return seen < .06 && `${Math.round(seen * 100)} % of its picture stands out`; });
 }
 
 async function menu(browser, engine) {
@@ -167,13 +234,13 @@ async function menu(browser, engine) {
     await p.goBack(); s = await is(p); must('back', !s.colors, s);
   }, null);
   await run('a press beside it closes it', async (p, must) => { await p.click('.access-btn'); await p.mouse.click(1200, 60); const s = await is(p); must('closed', !s.open, s); });
-  for (const [width, height] of [[320, 568], [390, 844], [820, 1180], [1180, 820]]) for (const text of ['', 'lg']) await run(`the button keeps off the download bar, ${width}x${height} ${text}`, async (p, must) => {
+  for (const [width, height] of [[320, 568], [390, 844], [412, 915], [820, 1180], [1180, 820]]) for (const choice of [{}, { text: 'lg' }, { spacing: true }, { text: 'lg', spacing: true }]) await run(`the button keeps off the download bar, ${width}x${height} ${say(choice)}`, async (p, must) => {
     for (const part of [.2, .5, .8]) {
       await p.evaluate((part) => scrollTo({ top: document.body.scrollHeight * part, behavior: 'instant' }), part); await p.waitForTimeout(500);
-      const r = await p.evaluate(() => { const [a, b] = ['.access-btn', '.getbar'].map((x) => document.querySelector(x).getBoundingClientRect()); return { bar: !document.querySelector('.getbar.away'), apart: a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right, a: [a.top, a.bottom].map(Math.round), b: [b.top, b.bottom].map(Math.round) }; });
-      if (part === .5) must('the bar is there', r.bar, r); must('apart', !r.bar || r.apart, r);
+      const r = await p.evaluate(() => { const [a, b] = ['.access-btn', '.getbar'].map((x) => document.querySelector(x).getBoundingClientRect()); return { bar: !document.querySelector('.getbar.away'), apart: a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right, a: [a.top, a.bottom].map(Math.round), b: [b.top, b.bottom].map(Math.round), out: [...document.querySelectorAll('.getbar > *')].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect()).some((x) => x.left < b.left + 4 || x.right > b.right - 4) }; });
+      if (part === .5) must('the bar is there', r.bar, r); must('apart', !r.bar || r.apart, r); must('the bar stays low', !r.bar || r.b[1] - r.b[0] <= 100, r); must('nothing sticks out of the bar', !r.bar || !r.out, r);
     }
-  }, { text }, { ...PHONE, viewport: { width, height } });
+  }, choice, { ...PHONE, viewport: { width, height } });
   await run('nonsense in the storage changes nothing', async (p, must) => { const s = await is(p); must('nothing', !s.text && !s.colors && !s.access, s); }, { text: 'huge"><script>', colors: 7, links: 'yes', evil: true });
   if (ONLY.test(`menu ${engine} storage`)) {
     const c = await browser.newContext({ viewport: { width: 1280, height: 800 } }); await c.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('off', 'SecurityError'); } }));
@@ -185,7 +252,7 @@ async function menu(browser, engine) {
 
 for (const engine of (process.env.ENGINES || 'chromium,webkit').split(',')) {
   const browser = await pw[engine].launch();
-  for (const part of [menu, keys, fit, axe]) if (!process.env.PART || process.env.PART.split(',').includes(part.name)) { const t = Date.now(), n = count, b = bad; await part(browser, engine); console.log(`${engine} ${part.name}: ${count - n} checks, ${bad - b} failed, ${Math.round((Date.now() - t) / 1000)} s`); }
+  for (const part of [menu, choices, reach, keys, fit, axe]) if (!process.env.PART || process.env.PART.split(',').includes(part.name)) { const t = Date.now(), n = count, b = bad; await part(browser, engine); console.log(`${engine} ${part.name}: ${count - n} checks, ${bad - b} failed, ${Math.round((Date.now() - t) / 1000)} s`); }
   await browser.close();
 }
 console.log(bad ? `\n${bad} of ${count} checks failed` : `\nall ${count} checks passed`); process.exit(bad ? 1 : 0);
