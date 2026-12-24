@@ -240,6 +240,7 @@ async function menu(browser, engine) {
     must('no loose words beside the choices', !loose.length, loose); must('all choices have their names', (tree.match(/- (radio|switch|checkbox) "[^"]+"/g) || []).length === await p.locator('#access input:visible').count(), tree);
     must('the button has its name once', !(await p.getAttribute('.access-btn', 'title')), 'title');
     for (const time of ['once', 'a second time']) { await p.click('label:has(input[value=lg])'); await p.evaluate(() => { document.querySelector('.access-said').textContent = ''; }); await p.click('.access-reset'); await p.waitForTimeout(300); must(`the reset is said ${time}`, (await p.textContent('.access-said')).trim().length > 5, await p.textContent('.access-said')); }
+    await p.click('.access-done, [data-access-close]'); await p.click('.access-btn'); must('opened again it no longer speaks of the reset', (await p.textContent('.access-said')).trim() === '', await p.textContent('.access-said'));
     must('a piece with a sentence is no stop of its own', !(await p.locator('[role=tabpanel][tabindex]').count()), 'tabindex');
   });
   for (const page of PAGES) if (ONLY.test(`menu  ${engine}  to the content /${page}`)) {

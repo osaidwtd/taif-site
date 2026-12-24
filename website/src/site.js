@@ -39,7 +39,8 @@
   const opener = document.querySelector('.access-btn');
   const fields = [...dialog.querySelectorAll('input')];
   const sync = () => { const { chosen } = access; for (const f of fields) f.checked = f.type === 'radio' ? f.value === (chosen[f.name] || '') : chosen[f.name] === true; };
-  const openAccess = () => { sync(); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); document.getElementById('access-h').focus(); };
+  const said = dialog.querySelector('.access-said'); // a screen reader says it: the switches that go back are not in its sight
+  const openAccess = () => { sync(); said.textContent = ''; if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); document.getElementById('access-h').focus(); };
   const closeAccess = () => { if (dialog.close) dialog.close(); else { dialog.removeAttribute('open'); opener.focus(); } };
   opener.addEventListener('click', openAccess);
   dialog.addEventListener('close', () => opener.focus({ preventScroll: true })); // Safari does not do it after a press
@@ -56,7 +57,6 @@
     if (e) scrollBy({ top: e.getBoundingClientRect().top - was, behavior: 'instant' });
   };
   dialog.addEventListener('change', (e) => inPlace(() => access.save({ [e.target.name]: e.target.type === 'radio' ? e.target.value || undefined : e.target.checked || undefined })));
-  const said = dialog.querySelector('.access-said'); // a screen reader says it: the switches that go back are not in its sight
   dialog.querySelector('.access-reset').addEventListener('click', () => {
     inPlace(() => { access.save(null); sync(); });
     said.textContent = '';
