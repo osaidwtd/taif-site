@@ -23,4 +23,5 @@ export const DEVELOPER = 'https://owtdfly.com';
 export const LEGAL_UPDATED = {
   privacy: { ar: '20 فبراير 2026', en: 'February 20, 2026' },
   terms: { ar: '29 يناير 2026', en: 'January 29, 2026' },
+  accessibility: { ar: '24 ديسمبر 2026', he: '24 בדצמבר 2026', en: 'December 24, 2026' }, // the day it was checked last
 };

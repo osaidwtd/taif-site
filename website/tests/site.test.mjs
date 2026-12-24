@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { CONTACT, DEVELOPER, SITE, STORES } from '../src/config.mjs';
+import { CONTACT, DEVELOPER, LEGAL_UPDATED, SITE, STORES } from '../src/config.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (f) => readFileSync(new URL(f, dist), 'utf8');
@@ -12,12 +12,12 @@ const ids = (h) => [...h.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
 const text = (h) => h.replace(/<[^>]+>/g, '\n').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const words = (s) => s.replace(/[•\-\s]+/g, ' ').trim();
 
-test('the six pages exist, Arabic and right-to-left, one h1 and a unique title each', () => {
-  assert.deepEqual(html.sort(), ['404.html', 'contact.html', 'download.html', 'index.html', 'privacy.html', 'terms.html']);
+test('the seven pages exist, Arabic and right-to-left, one h1 and a unique title each', () => {
+  assert.deepEqual(html.sort(), ['404.html', 'accessibility.html', 'contact.html', 'download.html', 'index.html', 'privacy.html', 'terms.html']);
   const titles = new Set();
   for (const [f, h] of Object.entries(pages)) {
     assert.match(h, /<html lang="ar" dir="rtl">/, f);
-    assert.equal(h.match(/<h1/g).length, /privacy|terms/.test(f) ? 2 : 1, `${f} h1`); // legal: one per language
+    assert.equal(h.match(/<h1/g).length, /privacy|terms/.test(f) ? 2 : /accessibility/.test(f) ? 3 : 1, `${f} h1`); // legal: one per language
     titles.add(h.match(/<title>(.+?)<\/title>/)[1]);
     assert.match(h, /<meta name="description" content=".{15,170}">/, f);
     assert.equal(new Set(ids(h)).size, ids(h).length, `${f} duplicate ids`);
@@ -73,7 +73,7 @@ test('legal pages carry the published wording, unchanged, in both languages', ()
 test('search files point at the public domain', () => {
   assert.equal(SITE, 'https://madebytaif.com');
   const map = read('sitemap.xml');
-  for (const p of ['/', '/download.html', '/contact.html', '/privacy.html', '/terms.html']) assert.ok(map.includes(`<loc>${SITE}${p}</loc>`), p);
+  for (const p of ['/', '/download.html', '/contact.html', '/privacy.html', '/terms.html', '/accessibility.html']) assert.ok(map.includes(`<loc>${SITE}${p}</loc>`), p);
   assert.ok(!map.includes('404'));
   assert.ok(read('robots.txt').includes(`Sitemap: ${SITE}/sitemap.xml`));
   assert.match(pages['404.html'], /noindex/);
@@ -119,4 +119,36 @@ test('/admin leads the staff to the panel, and no page tells about it', () => {
 test('every image has alt text and a size, and stays light', () => {
   for (const [f, h] of Object.entries(pages)) for (const [t] of h.matchAll(/<img [^>]+>/g)) assert.match(t, /width="\d+".*height="\d+".*alt="/, `${f}: ${t}`);
   for (const f of readdirSync(new URL('img/', dist))) assert.ok(statSync(new URL(`img/${f}`, dist)).size < 110_000, f);
+});
+
+test('the accessibility menu stands on every page, and what was chosen is there before the page is painted', () => {
+  const boot = read('boot.js'), css = read('site.css');
+  const known = { text: boot.match(/text: \[(.+?)\]/)[1].match(/\w+/g), colors: boot.match(/colors: \[(.+?)\]/)[1].match(/\w+/g), switches: boot.match(/SWITCHES = \[(.+?)\]/)[1].match(/\w+/g) };
+  for (const [f, h] of Object.entries(pages)) {
+    const head = h.slice(0, h.indexOf('</head>'));
+    const at = head.search(/<script src="\/boot\.js\?v=\w+"><\/script>/); // no defer: it has to come first
+    assert.ok(at > 0 && at < head.indexOf('rel="stylesheet"'), `${f}: boot.js before the look`);
+    assert.match(h, /<button class="access-btn" type="button" aria-haspopup="dialog" aria-label="[^"]+"/, f);
+    const menu = h.match(/<dialog class="access" id="access" aria-labelledby="access-h">[\s\S]*?<\/dialog>/)[0];
+    assert.ok(menu.includes('id="access-h"') && menu.includes('href="/accessibility.html"') && menu.includes('data-access-close'), f);
+    const inputs = (name) => [...menu.matchAll(new RegExp(`<input type="radio" name="${name}" value="(\\w*)"`, 'g'))].map((m) => m[1]);
+    assert.deepEqual(inputs('text'), ['', ...known.text], f);
+    assert.deepEqual(inputs('colors'), ['', ...known.colors], f);
+    assert.deepEqual([...menu.matchAll(/<input type="checkbox" role="switch" name="(\w+)"/g)].map((m) => m[1]), known.switches, f);
+    assert.ok(h.slice(h.indexOf('<footer')).includes('href="/accessibility.html"'), `${f}: the statement in the footer`);
+  }
+  // no choice without an effect
+  for (const v of known.text) assert.ok(css.includes(`[data-text="${v}"] {`), v);
+  for (const v of known.colors) assert.ok(css.includes(`[data-colors="${v}"]`), v);
+  for (const v of known.switches) assert.ok(css.includes(`[data-access~="${v}"]`), v);
+});
+
+test('the accessibility statement says in three languages by which standard, when it was checked, and whom to tell', () => {
+  const page = pages['accessibility.html'];
+  for (const lang of ['ar', 'he', 'en']) {
+    const doc = page.match(new RegExp(`<section id="${lang}"[\\s\\S]*?</section>`))[0];
+    for (const needed of ['5568', 'AA', '200%', LEGAL_UPDATED.accessibility[lang], CONTACT.phone, `href="tel:${CONTACT.phone}"`, `href="mailto:${CONTACT.email}"`]) assert.ok(doc.includes(needed), `${lang}: ${needed}`);
+    assert.equal(doc.match(/<h2/g).length, 5, lang);
+    assert.match(doc, lang === 'en' ? /lang="en"[^>]*dir="ltr"/ : new RegExp(lang === 'he' ? 'lang="he"' : 'id="ar"'), lang);
+  }
 });

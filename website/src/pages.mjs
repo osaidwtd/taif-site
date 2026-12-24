@@ -227,12 +227,16 @@ export function legalHtml(text) {
 }
 
 const legalText = (name, lang) => readFileSync(new URL(`./legal/${name}.${lang}.txt`, import.meta.url), 'utf8');
-const legal = (name, ar, en) => `
+const LANGUAGES = {
+  ar: { name: 'العربية', updated: 'آخر تحديث', on: '' },
+  he: { name: 'עברית', updated: 'עודכן לאחרונה', on: ' lang="he"' },
+  en: { name: 'English', updated: 'Last updated', on: ' lang="en"', dir: ' dir="ltr"' },
+};
+const legal = (name, titles) => `
 <article class="legal">
   <div class="wrap legal-in">
-    <div class="lang" role="group" aria-label="اللغة"><button type="button" data-lang="ar" aria-pressed="true">العربية</button><button type="button" data-lang="en" aria-pressed="false" lang="en">English</button></div>
-    <section id="ar" data-doc="ar"><h1>${ar}</h1><p class="note">آخر تحديث: ${LEGAL_UPDATED[name].ar}</p>${legalHtml(legalText(name, 'ar'))}</section>
-    <section id="en" data-doc="en" lang="en" dir="ltr"><h1>${en}</h1><p class="note">Last updated: ${LEGAL_UPDATED[name].en}</p>${legalHtml(legalText(name, 'en'))}</section>
+    <div class="lang" role="group" aria-label="اللغة">${Object.keys(titles).map((l, i) => `<button type="button" data-lang="${l}" aria-pressed="${!i}"${LANGUAGES[l].on}>${LANGUAGES[l].name}</button>`).join('')}</div>
+    ${Object.entries(titles).map(([l, title]) => `<section id="${l}" data-doc="${l}"${LANGUAGES[l].on}${LANGUAGES[l].dir || ''}><h1>${title}</h1><p class="note">${LANGUAGES[l].updated}: ${LEGAL_UPDATED[name][l]}</p>${legalHtml(legalText(name, l))}</section>`).join('\n    ')}
     <div class="legal-get"><p>تطبيق طَيف مجاني على آيفون وأندرويد.</p>${badges('legal')}</div>
   </div>
 </article>`;
@@ -251,7 +255,8 @@ export const pages = [
   { id: 'home', file: 'index.html', path: '/', app: true, title: 'طَيف | هدايا مطبوعة وتصاميم خاصة بخط عربي', description: 'أكواب ودفاتر وحقائب وأغلفة جوازات سفر مطبوعة برسومات وخط عربي، وتصميم خاص من صورتك أو فكرتك. حمّل تطبيق طَيف من App Store أو Google Play.', body: home },
   { id: 'download', file: 'download.html', path: '/download.html', app: true, title: 'حمّل تطبيق طَيف لآيفون وأندرويد', description: 'روابط تحميل تطبيق طَيف الرسمية من App Store وGoogle Play. تصفّح الهدايا بدون تسجيل واطلب تصميمك الخاص من صورك.', body: download },
   { id: 'contact', file: 'contact.html', path: '/contact.html', faq: FAQ, title: 'تواصل مع طَيف | واتساب وأسئلة متكرّرة', description: 'تواصل مع طَيف عبر واتساب أو الهاتف أو البريد أو إنستغرام، واقرأ إجابات عن الطلب والدفع والاستلام والتصميم الخاص.', body: contact },
-  { id: 'privacy', file: 'privacy.html', path: '/privacy.html', title: 'سياسة الخصوصية | طَيف', description: 'سياسة الخصوصية لتطبيق طَيف: ما المعلومات التي نجمعها، وكيف نستخدمها، وكيف تحذف حسابك.', body: legal('privacy', 'سياسة الخصوصية', 'Privacy Policy') },
-  { id: 'terms', file: 'terms.html', path: '/terms.html', title: 'الشروط والأحكام | طَيف', description: 'شروط استخدام تطبيق طَيف: الطلب، المنتجات المخصّصة، التوصيل، الدفع والإلغاء.', body: legal('terms', 'الشروط والأحكام', 'Terms and Conditions') },
+  { id: 'privacy', file: 'privacy.html', path: '/privacy.html', title: 'سياسة الخصوصية | طَيف', description: 'سياسة الخصوصية لتطبيق طَيف: ما المعلومات التي نجمعها، وكيف نستخدمها، وكيف تحذف حسابك.', body: legal('privacy', { ar: 'سياسة الخصوصية', en: 'Privacy Policy' }) },
+  { id: 'terms', file: 'terms.html', path: '/terms.html', title: 'الشروط والأحكام | طَيف', description: 'شروط استخدام تطبيق طَيف: الطلب، المنتجات المخصّصة، التوصيل، الدفع والإلغاء.', body: legal('terms', { ar: 'الشروط والأحكام', en: 'Terms and Conditions' }) },
+  { id: 'accessibility', file: 'accessibility.html', path: '/accessibility.html', title: 'بيان إتاحة الوصول | طَيف', description: 'ما لاءمناه في موقع طَيف للأشخاص ذوي الإعاقة، وكيف تخبرنا إذا واجهتك مشكلة. הצהרת הנגישות של האתר.', body: legal('accessibility', { ar: 'بيان إتاحة الوصول', he: 'הצהרת נגישות', en: 'Accessibility Statement' }) },
   { id: 'lost', file: '404.html', path: '/404.html', noindex: true, title: 'الصفحة غير موجودة | طَيف', description: 'الصفحة غير موجودة.', body: notFound },
 ];
