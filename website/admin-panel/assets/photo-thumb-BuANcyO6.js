@@ -1,0 +1,1 @@
+import{r as t,j as c}from"./react-BvGLK8_i.js";import{T as i}from"./thumb-ClIknqLT.js";function m({photo:e,...s}){const[n,u]=t.useState();return t.useEffect(()=>{if(typeof e=="string")return;const r=URL.createObjectURL(e);return u(r),()=>URL.revokeObjectURL(r)},[e]),c.jsx(i,{...s,src:typeof e=="string"?e:n})}export{m as P};

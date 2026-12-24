@@ -1,1 +1,0 @@
-import{j as r}from"./react-CBLvWUnC.js";import{e as a}from"./index-5cf0muAI.js";function m({className:t,...s}){return r.jsx("div",{className:a("surface p-5 sm:p-6",t),...s})}function n({className:t,...s}){return r.jsx("h2",{className:a("text-lg font-bold text-body mb-4",t),...s})}export{m as C,n as a};
