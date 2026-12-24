@@ -33,11 +33,11 @@ Owner, 2026-12-23: the first version was too bold; soft like the app, more brand
 ## Keep these true
 
 - **Never deploy without `:taif-made`.** The default Hosting site of this project is the old address of the shop's admin panel.
-- The branch `live` is what stands on the domain. Work on another branch, have it reviewed, then bring it there. `main` stays with the old pages.
+- The branch `live` is what stands on the domain. Work on another branch, have it reviewed, then bring it there: `git push origin HEAD:live`, and `npm run deploy`. When Git refuses the push, `live` has something your branch has not: merge it first, or the deploy would take it off the domain. `main` stays with the old pages.
 - `/`, `/privacy.html`, `/terms.html` and `/contact.html` are built into the released app. They must keep answering 200.
 - `/admin` is for the staff. No page links to it, and search engines are told to leave it out.
-  - Until the panel moved in, it forwarded to `taif-app-f0cbb.web.app` (302, so browsers do not remember it). A build without `admin-panel/` still does; `npm run deploy` refuses it.
-  - Now the panel itself stands there. `tools/take-admin.mjs` puts it in: the files into `admin-panel/`, their protection into `firebase.json`. Never edit either by hand. The way to a new version is `apps/taif-admin-web/scripts/deploy_prod.sh` in the app's repository, and only with the owner's word.
+  - Without a folder `admin-panel/` here it forwards to `taif-app-f0cbb.web.app` (302, so browsers do not remember it).
+  - With it the panel itself stands there, and `npm run deploy` refuses to go live without it from then on. `tools/take-admin.mjs` puts it in: the files into `admin-panel/`, their protection into `firebase.json`. Never edit either by hand. The way to a new version is `apps/taif-admin-web/scripts/deploy_prod.sh` in the app's repository, and only with the owner's word.
   - The panel shares this address with the public pages, so these stay what they are: no script from elsewhere, nothing typed in, the strict policy in `firebase.json`.
 - The old pages in the repository root still serve `osaidwtd.github.io/taif-site`, which the stores and app 1.0.4 link to. Leave them until those links have moved.
 - App Store: the app is published for the Israel storefront only, so the link needs `/il/`. If more regions open, change `STORES.ios` in `src/config.mjs`, `src/site.js` and the texts that mention it (`download.html`, FAQ).
